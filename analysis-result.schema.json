@@ -4,6 +4,8 @@
   "additionalProperties": false,
   "properties": {
     "pageSummary": { "type": "string" },
+    "learningGoal": { "type": "string" },
+    "successCriteria": { "type": "string" },
     "highlights": {
       "type": "array",
       "minItems": 1,
@@ -18,6 +20,11 @@
           "text": { "type": "string" },
           "reason": { "type": "string" },
           "explanation": { "type": "string" },
+          "examTip": { "type": "string" },
+          "relatedKnowledge": { "type": "string" },
+          "commonMistake": { "type": "string" },
+          "checkQuestion": { "type": "string" },
+          "checkAnswer": { "type": "string" },
           "speech": { "type": "string" },
           "boundingBox": {
             "type": ["object", "null"],
@@ -32,7 +39,7 @@
           },
           "sourceBlockId": { "type": ["string", "null"] }
         },
-        "required": ["id", "type", "importance", "text", "reason", "explanation", "speech", "boundingBox", "sourceBlockId"]
+        "required": ["id", "type", "importance", "text", "reason", "explanation", "examTip", "relatedKnowledge", "commonMistake", "checkQuestion", "checkAnswer", "speech", "boundingBox", "sourceBlockId"]
       }
     },
     "knowledgeCheck": {
@@ -43,14 +50,14 @@
         "options": {
           "type": "array",
           "minItems": 3,
-          "maxItems": 4,
+          "maxItems": 3,
           "items": { "type": "string" }
         },
-        "answerIndex": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "answerIndex": { "type": "integer", "minimum": 0, "maximum": 2 },
         "explanation": { "type": "string" }
       },
       "required": ["question", "options", "answerIndex", "explanation"]
     }
   },
-  "required": ["pageSummary", "highlights", "knowledgeCheck"]
+  "required": ["pageSummary", "learningGoal", "successCriteria", "highlights", "knowledgeCheck"]
 }

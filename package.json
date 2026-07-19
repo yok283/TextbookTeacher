@@ -2,34 +2,45 @@
   "name": "textbook-teacher",
   "private": true,
   "version": "0.1.0",
+  "description": "Turn a textbook photo into a grounded mini-lesson with GPT-5.6 Sol and Codex.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yok283/TextbookTeacher.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "type": "module",
   "scripts": {
     "dev": "concurrently -k \"vite --host 0.0.0.0\" \"tsx server.ts\"",
     "build": "tsc -b && vite build",
     "start": "tsx server.ts",
-    "check": "tsc -b --pretty false"
+    "check": "tsc -b --pretty false",
+    "verify": "npm run check && npm run build"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "latest",
-    "concurrently": "latest",
-    "dotenv": "latest",
-    "express": "latest",
-    "qrcode": "^1.5.4",
-    "react": "latest",
-    "react-dom": "latest",
-    "ws": "latest",
-    "zod": "latest"
+    "@openai/codex": "0.144.6",
+    "@vitejs/plugin-react": "6.0.3",
+    "concurrently": "10.0.3",
+    "dotenv": "17.4.2",
+    "express": "5.2.1",
+    "qrcode": "1.5.4",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "ws": "8.21.1",
+    "zod": "4.4.3"
   },
   "devDependencies": {
-    "@types/express": "latest",
-    "@types/node": "latest",
-    "@types/qrcode": "^1.5.6",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "@types/ws": "latest",
-    "@vitejs/plugin-basic-ssl": "^2.3.0",
-    "tsx": "latest",
-    "typescript": "latest",
-    "vite": "latest"
+    "@types/express": "5.0.6",
+    "@types/node": "26.1.1",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@types/ws": "8.18.1",
+    "@vitejs/plugin-basic-ssl": "2.3.0",
+    "tsx": "4.23.1",
+    "typescript": "7.0.2",
+    "vite": "8.1.5"
   }
 }

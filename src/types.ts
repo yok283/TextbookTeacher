@@ -5,6 +5,13 @@ export const BoundingBoxSchema = z.object({
   y: z.number().min(0).max(1),
   width: z.number().min(0).max(1),
   height: z.number().min(0).max(1),
+}).superRefine((box, context) => {
+  if (box.x + box.width > 1.00001) {
+    context.addIssue({ code: "custom", path: ["width"], message: "bounding box exceeds image width" });
+  }
+  if (box.y + box.height > 1.00001) {
+    context.addIssue({ code: "custom", path: ["height"], message: "bounding box exceeds image height" });
+  }
 });
 
 export const HighlightSchema = z.object({
@@ -14,6 +21,11 @@ export const HighlightSchema = z.object({
   text: z.string(),
   reason: z.string(),
   explanation: z.string(),
+  examTip: z.string(),
+  relatedKnowledge: z.string(),
+  commonMistake: z.string(),
+  checkQuestion: z.string(),
+  checkAnswer: z.string(),
   speech: z.string(),
   boundingBox: BoundingBoxSchema.nullable().optional(),
   sourceBlockId: z.string().nullable().optional(),
@@ -21,13 +33,15 @@ export const HighlightSchema = z.object({
 
 export const KnowledgeCheckSchema = z.object({
   question: z.string(),
-  options: z.array(z.string()).min(3).max(4),
-  answerIndex: z.number().int().min(0).max(3),
+  options: z.array(z.string()).length(3),
+  answerIndex: z.number().int().min(0).max(2),
   explanation: z.string(),
 });
 
 export const AnalysisResultSchema = z.object({
   pageSummary: z.string(),
+  learningGoal: z.string(),
+  successCriteria: z.string(),
   highlights: z.array(HighlightSchema).min(1).max(3),
   knowledgeCheck: KnowledgeCheckSchema.nullable().optional(),
 });

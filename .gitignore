@@ -3,3 +3,5 @@ dist
 .env
 *.tsbuildinfo
 *.log
+__pycache__/
+*.pyc

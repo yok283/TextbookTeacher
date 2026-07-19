@@ -1,112 +1,190 @@
-# 教科書先生 / Textbook Teacher
+# Textbook Teacher / 教科書先生
 
-> 教科書を撮るだけで、重要箇所を指さしながら教え、最後に理解度まで確かめてくれるAI先生。
+> Turn one textbook photo into a grounded mini-lesson: find the exact passage, explain it aloud, prevent common mistakes, and verify understanding.
 
-![教科書先生 — 教科書そのものが、先生になる。](public/og.png)
+![Textbook Teacher — the textbook itself becomes the teacher](public/og.png)
 
-教科書先生は、手元の教材をその場で「個別レッスン」に変える学習体験です。スマートフォンで教科書ページを撮影すると、PC画面のひかり先生が重要箇所をハイライトし、子どもにも分かる言葉と音声で解説します。レッスンの最後にはページ内容に基づく3択クイズを出し、「読んだ」から「自分で答えられる」までを一つの流れにします。
+Textbook Teacher is a local-first learning experience built for the **Education** track of OpenAI Build Week. A learner photographs a textbook page on a phone. On the paired computer, Hikari-sensei highlights up to three exact passages, explains why each matters in child-friendly Japanese, calls out likely test questions and misconceptions, and finishes with a grounded three-choice quiz.
 
-## 30秒で分かる体験
+The reliable 30-second demo works without network access or an API key. Live textbook analysis uses **GPT-5.6 Sol through Codex CLI**, authenticated with the user's ChatGPT plan rather than an OpenAI API key.
 
-1. PCで「30秒デモ」を押す
-2. 教科書上の重要箇所と、ひかり先生の指さし・音声解説が同期
-3. 「理解度チェック」で3択クイズに回答
+## Why it matters
 
-APIキーがなくてもデモモードは最後まで動作します。実際の教材を試す場合は、PC画面のQRコードをスマートフォンで読み取り、同じルームへ接続します。
+Most AI study tools stop after summarizing a page. Learning also requires a learner to know:
 
-## なぜ必要か
+1. **Where to look** — highlights are drawn directly over the original page.
+2. **Why it matters** — the teacher explains the rule, exam angle, related knowledge, and common mistake.
+3. **Whether it stuck** — every point has active recall, followed by a page-grounded quiz.
 
-一般的な要約ツールは、教材から答えを返した時点で終わります。しかし学習では「どこを見ればよいか」「なぜ重要か」「本当に理解できたか」が大切です。
+That closes the loop from “I read it” to “I can answer it myself.”
 
-教科書先生は次の3段階を一つの体験にしています。
-
-- **見つける** — 教科書の中で重要な箇所を最大3つに絞り、元ページ上へ直接表示
-- **わかる** — 先生キャラクターの指さし・やさしい説明・音声を同期
-- **確かめる** — ページ内容だけに基づく3択クイズと即時フィードバック
-
-## 技術的な特徴
-
-- PCとスマートフォンをWebSocketのルームでリアルタイム接続
-- Codex CLIの画像理解を、read-only・ephemeral・JSON Schema制約付きで実行
-- 解析文、座標、説明、読み上げ文、理解度チェックを構造化データとして生成
-- AI出力をZodで再検証し、不正な結果やタイムアウト時は安全な再撮影ガイドへフォールバック
-- OpenAI Audio APIが利用できない環境ではブラウザのSpeech Synthesisへ自動フォールバック
-- 画像は最大1600pxへ縮小し、ローカルサーバー内で一時処理。解析用一時ファイルは処理後に削除
-
-## 構成
-
-```text
-スマートフォン
-  └─ カメラ / 写真
-       └─ WebSocket（ルーム）
-            └─ ローカルNodeサーバー
-                 ├─ Codex CLIによる画像解析
-                 ├─ JSON Schema + Zod検証
-                 └─ TTS（任意）
-                      └─ PCのレッスン画面
-                           ├─ 元ページ上のハイライト
-                           ├─ 先生の指さしと音声
-                           └─ 理解度チェック
-```
-
-## 起動
-
-必要条件:
-
-- Node.js 20以上
-- Codex CLI（実教材の解析時のみ）
+## Judge fast path
 
 ```bash
 npm install
-codex login
+npx codex login
 npm run dev
 ```
 
-- PC: `https://localhost:5173`
-- スマートフォン: PC画面に表示されるHTTPSのQRコード
+Open `https://localhost:5173`, accept the local development certificate warning, and choose **30秒デモ**. The demo automatically reaches the quiz in about 30 seconds.
 
-ローカル証明書の警告が表示された場合は、詳細画面から接続を続行してください。スマートフォンのカメラ利用にはHTTPSが必要です。
+For a live scan, choose **スマホを接続**, open the QR code on a phone connected to the same Wi-Fi, photograph a textbook page, and start analysis. You can also upload an image directly from the computer.
 
-本番相当の起動:
+See [HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md) for the ready-to-use Devpost description, test instructions, and a time-coded English video script.
+
+## What the product does
+
+- Pairs a computer and phone in a six-character WebSocket room.
+- Captures or uploads a textbook image and resizes it to at most 1600 px.
+- Runs Codex CLI with GPT-5.6 Sol in `read-only`, `ephemeral` mode.
+- Constrains output with JSON Schema, then validates it again with Zod.
+- Produces an observable learning goal, success criteria, up to three grounded highlights, explanations, common-mistake feedback, active-recall prompts, and a three-choice quiz.
+- Uses OpenCV opportunistically to detect printed cyan boxes and improve visual grounding.
+- Shows only the active annotation, a precise crop lens, and a teacher-to-passage guide line so the selected text remains readable.
+- Reads explanations aloud with the browser Speech Synthesis API, with no additional API billing.
+- Falls back to a truthful recapture guide when the page, model, auth, schema, or process cannot be verified.
+
+## Architecture
+
+```text
+Phone camera / image picker
+        │
+        │ HTTPS + WebSocket room
+        ▼
+Local Node.js server
+        ├── input validation and temporary-file lifecycle
+        ├── optional OpenCV color-box detection
+        └── bundled Codex CLI 0.144.6
+                ├── GPT-5.6 Sol
+                ├── ChatGPT authentication only
+                ├── read-only sandbox + ephemeral session
+                └── JSON Schema constrained output
+                         │
+                         ▼
+React teaching desk
+        ├── exact page highlight and focus crop
+        ├── synchronized teacher, guide line, and speech
+        ├── exam / misconception / related-knowledge tabs
+        └── active recall and final knowledge check
+```
+
+## Requirements and setup
+
+- Node.js 20 or newer
+- npm
+- A ChatGPT account with access to Codex and GPT-5.6 for live analysis
+- Python and `opencv-python` are optional; the app works without the color-box enhancement
+
+Install and start the development experience:
+
+```bash
+npm install
+npx codex login
+npm run dev
+```
+
+- Computer: `https://localhost:5173`
+- Phone: use the HTTPS QR code shown by the computer
+
+Production-like local start:
 
 ```bash
 npm run build
 npm run start
 ```
 
-この場合、PC用HTTP `http://localhost:8787` と、スマートフォンのカメラ用HTTPS `https://localhost:8788` が同時に起動します。
+- Computer HTTP: `http://localhost:8787`
+- Phone camera HTTPS: `https://localhost:8788`
 
-## 環境変数
+The repository pins a compatible Codex CLI and the server prefers that local executable. This avoids a judge's older global CLI silently breaking GPT-5.6.
 
-`.env.example` を `.env` にコピーして必要な値だけ設定します。
+## Configuration
 
-| 変数 | 用途 | 既定値 |
+Copy `.env.example` to `.env` and set only what you need:
+
+| Variable | Purpose | Default |
 |---|---|---|
-| `PORT` | HTTPサーバーのポート | `8787` |
-| `SECURE_PORT` | HTTPSサーバーのポート | `PORT + 1` |
-| `CODEX_BIN` | Codex CLIのパス | 自動検出 |
-| `CODEX_MODEL` | 画像解析に使うCodexモデル | `gpt-5.4` |
-| `OPENAI_API_KEY` | 高品質TTS（任意） | 未設定 |
-| `OPENAI_TTS_MODEL` | TTSモデル | `gpt-4o-mini-tts` |
-| `OPENAI_TTS_VOICE` | TTS音声 | `marin` |
+| `PORT` | HTTP server port | `8787` |
+| `SECURE_PORT` | HTTPS server port | `PORT + 1` |
+| `CODEX_BIN` | Optional Codex CLI override | bundled local CLI, then `PATH` |
+| `CODEX_MODEL` | Codex analysis model | `gpt-5.6-sol` |
+| `PYTHON_BIN` | Optional Python executable for box detection | `python` |
 
-`OPENAI_API_KEY` はサーバー側だけで読み込み、ブラウザへは公開しません。
+Live analysis accepts only the ChatGPT auth mode saved by `npx codex login`. The server removes `OPENAI_API_KEY` and `CODEX_API_KEY` from the analysis child process, so it cannot silently switch to API-key billing.
 
-## 検証
+## Privacy, safety, and failure behavior
+
+- Textbook images are processed by the local server and written only to random temporary files.
+- Temporary image and result files are removed in a `finally` block after each run.
+- Image type, decoded size, data-URL length, WebSocket payload size, and model output are validated.
+- Codex runs with project rules, user config, external apps, browser control, computer control, hooks, plugins, image generation, and multi-agent features disabled for this narrow task.
+- If exact highlight coordinates cannot be verified, the schema permits `null`; the UI prefers no annotation over a misleading one.
+- The product is a learning aid, not an answer key. Generated explanations should be checked against the visible source page.
+
+## How we collaborated with Codex
+
+Codex was the primary engineering partner throughout the Build Week workflow, not only the runtime engine.
+
+- **Product discovery:** Codex inspected the initial prototype and identified that a highlight-only demo could look like OCR. Together we chose the learning loop—find, explain, verify—as the product's core.
+- **Engineering acceleration:** Codex implemented the React teaching desk, phone pairing, WebSocket recovery, local HTTPS, constrained image analysis, Zod validation, safe fallback behavior, browser speech, and the no-API-key auth guard.
+- **Design iteration:** Browser-based visual QA exposed wrong route selection, oversized bounding boxes, teacher guide lines crossing the artwork, and an inaccurate crop lens. Codex traced each issue through real screenshots and refined the UI.
+- **Education design:** We made the key decision to require an observable learning goal, success criteria, common misconceptions, active recall, and a final grounded quiz instead of showing generic summaries.
+- **Human judgment:** The creator selected the education problem, approved the three-stage pedagogy, supplied real textbook test images, judged whether highlights and explanations were instructionally correct, and chose the privacy and subscription-only constraints.
+- **GPT-5.6 contribution:** GPT-5.6 Sol now performs the live multimodal reasoning: it identifies the shortest educationally meaningful visible text, returns normalized coordinates, writes Japanese explanations, and creates a source-grounded check under a strict schema.
+
+### Build Week evidence
+
+| Evidence | Value |
+|---|---|
+| Primary Codex project session | `019f78cd-ebd9-7161-bbb8-c4700dc17589` |
+| Session date | July 19, 2026, during the submission period |
+| Initial implementation commit | `2570135` — `Build hackathon-ready Textbook Teacher experience` |
+| Commit date | July 19, 2026 |
+| Repository | `https://github.com/yok283/TextbookTeacher` |
+
+The primary session contains the majority of the core product work and the subsequent real-image, browser, pedagogy, and UX iterations. Submit that ID in the Devpost **Codex Session ID** field.
+
+## Validation
 
 ```bash
 npm run check
 npm run build
+npm audit
 ```
 
-サーバーの状態は `GET /api/health` で確認できます。
+Runtime health:
 
-## ハッカソンでのデモ手順
+```bash
+curl http://localhost:8787/api/health
+```
 
-1. ランディング画面で課題と3段階の学習ループを10秒で説明
-2. 「30秒デモ」を押し、元ページと指さしが同期する様子を見せる
-3. 任意のポイントを下部コントロールで切り替える
-4. 「理解度チェック」に正解し、学習が閉じる瞬間を見せる
-5. 時間があれば、QRコードから実教材を撮影してライブ解析
+The health response reports the selected model, Codex executable, auth mode, and whether live analysis is ready. A deterministic demo remains available when live auth or connectivity is unavailable.
 
-ネットワークや認証に左右されないデモモードを最初に見せ、ライブ解析は二段目のデモにする構成です。
+## Demo controls
+
+- **30秒デモ** — starts the deterministic judge demo and automatically opens the final quiz.
+- **画像をアップロード** — analyzes a real page from the computer.
+- **スマホを接続** — shows a LAN-safe HTTPS QR code.
+- Arrow keys — move between teaching points.
+- Space — pause or resume narration.
+- **理解度チェック** — open the final page-grounded quiz.
+
+## 日本語
+
+教科書先生は、手元の教材をその場で「個別レッスン」に変えるローカルファーストの学習体験です。スマートフォンで教科書ページを撮影すると、PC画面のひかり先生が重要箇所を元ページ上で指し示し、やさしい言葉と音声で解説します。各ポイントでは「重要」「テスト」「一緒に理解」「よくある間違い」「30秒チェック」を段階的に提示し、最後はページ内容に基づく3択クイズで理解を確かめます。
+
+審査用の30秒デモはAPIキーもネットワークも不要です。実教材の解析では、プロジェクトに固定したCodex CLIからGPT-5.6 Solを使い、`npx codex login`で保存されたChatGPT認証だけを許可します。
+
+起動:
+
+```bash
+npm install
+npx codex login
+npm run dev
+```
+
+PCで `https://localhost:5173` を開き、まず「30秒デモ」を押してください。実教材を試す場合は「スマホを接続」のQRコード、または「画像をアップロード」を使います。
+
+## License
+
+Released under the [MIT License](LICENSE).

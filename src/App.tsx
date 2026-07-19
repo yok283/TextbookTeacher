@@ -8,10 +8,12 @@ import { AnalysisResultSchema, type AnalysisResult, type ServerMessage } from ".
 
 const demoAnalysis: AnalysisResult = {
   pageSummary: "光合成は、植物が光のエネルギーを使って養分をつくるはたらきです。",
+  learningGoal: "光合成の材料と、できるものを説明できる",
+  successCriteria: "光・水・二酸化炭素を使って養分と酸素をつくると自分の言葉で答えられる",
   highlights: [
-    { id: "photosynthesis-definition", type: "underline", importance: "high", text: "このはたらきを光合成といいます。", reason: "ページの中心となる定義", explanation: "光合成は、光・水・二酸化炭素から植物が養分をつくるしくみです。", speech: "ここが重要です。このはたらきを光合成といいます。", boundingBox: { x: 0.37, y: 0.42, width: 0.47, height: 0.065 }, sourceBlockId: "line-3" },
-    { id: "photosynthesis-inputs", type: "marker", importance: "high", text: "光・水・二酸化炭素が必要", reason: "覚えるべき3つの用語", explanation: "この3つが光合成の材料です。セットで覚えましょう。", speech: "次に、必要なものを3つ覚えましょう。光、水、二酸化炭素です。", boundingBox: { x: 0.37, y: 0.52, width: 0.48, height: 0.075 }, sourceBlockId: "callout-1" },
-    { id: "growth", type: "callout", importance: "medium", text: "植物の成長に使われます", reason: "理解を深める補足", explanation: "光合成でできた養分は、植物が成長するためのエネルギーになります。", speech: "できた養分は、植物の成長に使われます。", boundingBox: { x: 0.38, y: 0.59, width: 0.4, height: 0.06 }, sourceBlockId: "callout-2" },
+    { id: "photosynthesis-definition", type: "underline", importance: "high", text: "このはたらきを光合成といいます。", reason: "ページの中心となる定義", explanation: "光合成は、光・水・二酸化炭素から植物が養分をつくるしくみです。", examTip: "「光合成とは何か」を説明する記述問題では、光を使って養分をつくることまで書きます。", relatedKnowledge: "光合成を行う場所は、葉の細胞にある葉緑体です。", commonMistake: "呼吸と混同しないこと。光合成は光を使って養分をつくるはたらきです。", checkQuestion: "光合成とは、どんなはたらき？", checkAnswer: "植物が光を使って養分をつくるはたらきです。", speech: "ここが重要です。このはたらきを光合成といいます。", boundingBox: { x: 0.37, y: 0.42, width: 0.47, height: 0.065 }, sourceBlockId: "line-3" },
+    { id: "photosynthesis-inputs", type: "marker", importance: "high", text: "光・水・二酸化炭素が必要", reason: "覚えるべき3つの用語", explanation: "この3つが光合成の材料です。セットで覚えましょう。", examTip: "必要なものを選ぶ問題では、光・水・二酸化炭素の3つを選びます。", relatedKnowledge: "光合成で養分とともに酸素がつくられます。", commonMistake: "酸素は材料ではなく、光合成によってできるものです。", checkQuestion: "光合成に必要なものを3つ言える？", checkAnswer: "光・水・二酸化炭素です。", speech: "次に、必要なものを3つ覚えましょう。光、水、二酸化炭素です。", boundingBox: { x: 0.37, y: 0.52, width: 0.48, height: 0.075 }, sourceBlockId: "callout-1" },
+    { id: "growth", type: "callout", importance: "medium", text: "植物の成長に使われます", reason: "理解を深める補足", explanation: "光合成でできた養分は、植物が成長するためのエネルギーになります。", examTip: "光合成でできた養分の使い道を問われたら、成長や生命活動に使うと答えます。", relatedKnowledge: "余った養分は、でんぷんとして植物の体に蓄えられます。", commonMistake: "できた養分をすべてすぐ使うわけではなく、蓄えられる分もあります。", checkQuestion: "光合成でできた養分は何に使われる？", checkAnswer: "植物の成長や生命活動に使われます。", speech: "できた養分は、植物の成長に使われます。", boundingBox: { x: 0.38, y: 0.59, width: 0.4, height: 0.06 }, sourceBlockId: "callout-2" },
   ],
   knowledgeCheck: {
     question: "光合成に必要なものは、どの組み合わせ？",
@@ -24,14 +26,17 @@ const demoAnalysis: AnalysisResult = {
 // Do not invent a subject when image analysis is unavailable.
 const fallbackAnalysis: AnalysisResult = {
   pageSummary: "この画面の内容を読み取れませんでした。",
+  learningGoal: "読み取れる教材画像を準備する",
+  successCriteria: "ページの四隅と文字がはっきり見える画像を送信できる",
   highlights: [
-    { id: "unreadable-page", type: "callout", importance: "low", text: "画面を読み取れませんでした", reason: "画像解析を完了できなかったため", explanation: "教科書全体が画面に入っているか確認して、もう一度解析してください。", speech: "画面の内容をまだ読み取れていません。教科書全体が見えるようにして、もう一度解析してください。", boundingBox: null, sourceBlockId: null },
+    { id: "unreadable-page", type: "callout", importance: "low", text: "画面を読み取れませんでした", reason: "画像解析を完了できなかったため", explanation: "教科書全体が画面に入っているか確認して、もう一度解析してください。", examTip: "文字が読める距離で撮り直してください。", relatedKnowledge: "ページの四隅を画面に入れると位置も正確になります。", commonMistake: "一部分だけを大きく写すと、ページ全体の関係を判断できません。", checkQuestion: "ページの四隅と文字は見えていますか？", checkAnswer: "四隅と文字が見えていれば解析できます。", speech: "画面の内容をまだ読み取れていません。教科書全体が見えるようにして、もう一度解析してください。", boundingBox: null, sourceBlockId: null },
   ],
   knowledgeCheck: null,
 };
 
 type Role = "pc" | "mobile";
 type Connection = "connecting" | "connected" | "offline";
+type InsightTab = "important" | "exam" | "related";
 
 function getRoomId() { return new URLSearchParams(window.location.search).get("room")?.toUpperCase() || Math.random().toString(36).slice(2, 8).toUpperCase(); }
 function isPhoneLike() {
@@ -41,7 +46,7 @@ function isPhoneLike() {
 function getRole(): Role | null {
   const path = window.location.pathname.toLowerCase();
   if (path.includes("mobile")) return "mobile";
-  if (path.includes("pc") || path.includes("teacher")) return isPhoneLike() ? "mobile" : "pc";
+  if (path.includes("pc") || path.includes("teacher")) return "pc";
   return isPhoneLike() && new URLSearchParams(window.location.search).has("room") ? "mobile" : null;
 }
 function roomUrl(roomId: string) { return `${window.location.origin}/mobile?room=${roomId}`; }
@@ -157,38 +162,20 @@ function useRoom(role: Role, roomId: string, onMessage: (message: ServerMessage)
 
 function useSpeech() {
   const playedKey = useRef("");
-  const generation = useRef(0);
-  const audioRef = useRef<{ audio: HTMLAudioElement; url: string } | null>(null);
   const stop = useCallback(() => {
-    generation.current += 1;
     playedKey.current = "";
     window.speechSynthesis?.cancel();
-    if (audioRef.current) {
-      audioRef.current.audio.pause();
-      audioRef.current.audio.currentTime = 0;
-      URL.revokeObjectURL(audioRef.current.url);
-      audioRef.current = null;
-    }
   }, []);
-  const speak = useCallback(async (text: string, key = text) => {
+  const speak = useCallback((text: string, key = text) => {
     if (!text || playedKey.current === key) return;
     stop();
     playedKey.current = key;
-    const requestGeneration = generation.current;
-    try {
-      const response = await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
-      if (response.ok) {
-        const url = URL.createObjectURL(await response.blob());
-        if (requestGeneration !== generation.current) { URL.revokeObjectURL(url); return; }
-        const audio = new Audio(url);
-        audioRef.current = { audio, url };
-        audio.addEventListener("ended", () => { URL.revokeObjectURL(url); if (audioRef.current?.audio === audio) audioRef.current = null; }, { once: true });
-        await audio.play();
-        return;
-      }
-    } catch { /* browser fallback below */ }
-    if (requestGeneration !== generation.current) return;
-    if ("speechSynthesis" in window) { const utterance = new SpeechSynthesisUtterance(text); utterance.lang = "ja-JP"; utterance.rate = 0.96; window.speechSynthesis.speak(utterance); }
+    if ("speechSynthesis" in window) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ja-JP";
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
   }, [stop]);
   return { speak, stop };
 }
@@ -258,6 +245,10 @@ function PcApp() {
   const [isPaused, setIsPaused] = useState(false);
   const [showQuiz, setShowQuiz] = useState(false);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [insightTab, setInsightTab] = useState<InsightTab>("important");
+  const [showCheckAnswer, setShowCheckAnswer] = useState(false);
+  const [llmReady, setLlmReady] = useState<boolean | null>(null);
+  const [llmModel, setLlmModel] = useState("GPT-5.6 Sol");
   const [showConnect, setShowConnect] = useState(false);
   const [mobileUrl, setMobileUrl] = useState(() => roomUrl(roomId));
   const uploadInputRef = useRef<HTMLInputElement>(null);
@@ -308,17 +299,27 @@ function PcApp() {
           : "idle";
 
   useEffect(() => {
+    setInsightTab("important");
+    setShowCheckAnswer(false);
+  }, [active?.id]);
+
+  useEffect(() => {
     if (!active || !analysis || isPaused || showQuiz) return;
-    void speak(active.speech, `${analysis.pageSummary}:${active.id}`);
+    const narration = `${active.speech} 重要ポイントは、${active.explanation} テストでは、${active.examTip} よくある間違いは、${active.commonMistake} 一緒に覚えることは、${active.relatedKnowledge}`;
+    void speak(narration, `${analysis.pageSummary}:${active.id}`);
     const timer = window.setTimeout(() => {
       if (activeIndex < analysis.highlights.length - 1) {
         setActiveIndex((index) => index + 1);
       } else {
         setIsPaused(true);
+        if (isDemo && analysis.knowledgeCheck) setShowQuiz(true);
       }
-    }, 6_500);
-    return () => window.clearTimeout(timer);
-  }, [analysis, active?.id, activeIndex, isPaused, showQuiz, speak]);
+    }, isDemo ? 8_000 : Math.min(18_000, Math.max(9_000, 3_500 + narration.length * 65)));
+    return () => {
+      window.clearTimeout(timer);
+      stopSpeech();
+    };
+  }, [analysis, active?.id, activeIndex, isDemo, isPaused, showQuiz, speak, stopSpeech]);
 
   useEffect(() => {
     let cancelled = false;
@@ -327,6 +328,21 @@ function PcApp() {
     });
     return () => { cancelled = true; };
   }, [roomId]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetch("/api/health")
+      .then((response) => response.json())
+      .then((health: { llm?: { ready?: boolean; authMode?: string; model?: string } }) => {
+        if (cancelled) return;
+        setLlmReady(health.llm?.ready === true && health.llm?.authMode === "chatgpt");
+        if (health.llm?.model) {
+          setLlmModel(health.llm.model === "gpt-5.6-sol" ? "GPT-5.6 Sol" : health.llm.model);
+        }
+      })
+      .catch(() => { if (!cancelled) setLlmReady(false); });
+    return () => { cancelled = true; };
+  }, []);
 
   const runDemo = () => {
     stopSpeech();
@@ -382,8 +398,33 @@ function PcApp() {
     setShowQuiz(false);
     setSelectedAnswer(null);
     setActiveIndex(Math.max(0, Math.min(highlights.length - 1, index)));
-    setIsPaused(true);
+    setIsPaused(false);
   };
+
+  const togglePlayback = () => {
+    if (!active) return;
+    if (!isPaused) stopSpeech();
+    setIsPaused((paused) => !paused);
+  };
+
+  useEffect(() => {
+    const handleKeyboard = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (showQuiz || !active || target?.matches("input, textarea, select, button")) return;
+      if (event.key === "ArrowLeft" && activeIndex > 0) {
+        event.preventDefault();
+        moveToHighlight(activeIndex - 1);
+      } else if (event.key === "ArrowRight" && activeIndex < highlights.length - 1) {
+        event.preventDefault();
+        moveToHighlight(activeIndex + 1);
+      } else if (event.key === " ") {
+        event.preventDefault();
+        togglePlayback();
+      }
+    };
+    window.addEventListener("keydown", handleKeyboard);
+    return () => window.removeEventListener("keydown", handleKeyboard);
+  }, [active?.id, activeIndex, highlights.length, isPaused, showQuiz, stopSpeech]);
 
   const startQuiz = () => {
     stopSpeech();
@@ -412,6 +453,9 @@ function PcApp() {
             <h1>見つけて、わかって、<em>自分で答えられる。</em></h1>
           </div>
           <div className="toolbar">
+            <span className={`subscription-badge ${llmReady === true ? "ready" : llmReady === false ? "error" : ""}`}>
+              <i />{llmReady === true ? `${llmModel} + ChatGPT` : llmReady === false ? "ChatGPT認証が必要" : "認証を確認中"}
+            </span>
             <input ref={uploadInputRef} type="file" accept="image/*" hidden onChange={handlePcImageUpload} />
             <button className="button button-secondary" onClick={() => uploadInputRef.current?.click()}>画像をアップロード</button>
             <button className="button button-secondary" onClick={shareMobileLink}>スマホを接続</button>
@@ -446,6 +490,14 @@ function PcApp() {
               <div><span className="panel-kicker">YOUR TEACHER</span><h2>ひかり先生</h2></div>
               <span className="teacher-mood">{showQuiz ? "理解度チェック" : active ? "解説中" : "待機中"}</span>
             </div>
+
+            {analysis && (
+              <div className="lesson-goal" title={`できたらOK：${analysis.successCriteria}`}>
+                <b>今日のゴール</b>
+                <span>{analysis.learningGoal}</span>
+                <small>できたらOK：{analysis.successCriteria}</small>
+              </div>
+            )}
 
             <div className="learning-track" aria-label="学習の流れ">
               <span className={analysis ? "done" : "active"}><b>1</b> 見つける</span>
@@ -487,12 +539,33 @@ function PcApp() {
               <>
                 <div className="teacher-stage">
                   <Teacher state={teacherState} />
-                  <div className="speech-bubble">
+                  <div className="speech-bubble" aria-live="polite">
                     {active ? (
                       <>
-                        <span className="bubble-tag">POINT {activeIndex + 1} · {active.reason}</span>
+                        <span className="bubble-tag">POINT {activeIndex + 1} / {highlights.length} · {active.reason}</span>
                         <strong>{active.speech}</strong>
-                        <small>{active.explanation}</small>
+                        <div className="insight-tabs" role="tablist" aria-label="解説の種類">
+                          <button className={insightTab === "important" ? "active" : ""} onClick={() => setInsightTab("important")} role="tab" aria-selected={insightTab === "important"}>重要</button>
+                          <button className={insightTab === "exam" ? "active" : ""} onClick={() => setInsightTab("exam")} role="tab" aria-selected={insightTab === "exam"}>テスト</button>
+                          <button className={insightTab === "related" ? "active" : ""} onClick={() => setInsightTab("related")} role="tab" aria-selected={insightTab === "related"}>一緒に理解</button>
+                        </div>
+                        <div className={`insight-panel insight-${insightTab}`} role="tabpanel">
+                          <p>{insightTab === "important" ? active.explanation : insightTab === "exam" ? active.examTip : active.relatedKnowledge}</p>
+                          {insightTab === "exam" && <small><b>つまずき注意</b>{active.commonMistake}</small>}
+                        </div>
+                        <button
+                          className={`micro-check ${showCheckAnswer ? "revealed" : ""}`}
+                          onClick={() => {
+                            const next = !showCheckAnswer;
+                            setShowCheckAnswer(next);
+                            if (next) void speak(`答えは、${active.checkAnswer}`, `${analysis?.pageSummary}:${active.id}:check`);
+                          }}
+                          aria-expanded={showCheckAnswer}
+                        >
+                          <span>30秒チェック</span>
+                          <b>{active.checkQuestion}</b>
+                          <em>{showCheckAnswer ? active.checkAnswer : "考えてから答えを見る"}</em>
+                        </button>
                       </>
                     ) : (
                       <><span className="bubble-tag">準備OK</span><strong>ページを映すと、<br />大事なところを探します。</strong></>
@@ -507,11 +580,12 @@ function PcApp() {
                   </div>
                   <div className="playback-buttons">
                     <button onClick={() => moveToHighlight(activeIndex - 1)} disabled={!active || activeIndex === 0} aria-label="前のポイント">‹</button>
-                    <button onClick={() => setIsPaused((paused) => !paused)} disabled={!active} aria-label={isPaused ? "再生" : "一時停止"}>{isPaused ? "▶" : "Ⅱ"}</button>
+                    <button onClick={togglePlayback} disabled={!active} aria-label={isPaused ? "再生" : "一時停止"}>{isPaused ? "▶" : "Ⅱ"}</button>
                     <button onClick={() => moveToHighlight(activeIndex + 1)} disabled={!active || activeIndex === highlights.length - 1} aria-label="次のポイント">›</button>
                   </div>
                   <button className="quiz-start" onClick={startQuiz} disabled={!quiz}>理解度チェック →</button>
                 </div>
+                <div className="keyboard-hint">← → ポイント切替　Space 再生・停止</div>
               </>
             )}
           </aside>
