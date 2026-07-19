@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "pageSummary": { "type": "string" },
+    "highlights": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "enum": ["underline", "marker", "callout"] },
+          "importance": { "enum": ["high", "medium", "low"] },
+          "text": { "type": "string" },
+          "reason": { "type": "string" },
+          "explanation": { "type": "string" },
+          "speech": { "type": "string" },
+          "boundingBox": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": {
+              "x": { "type": "number", "minimum": 0, "maximum": 1 },
+              "y": { "type": "number", "minimum": 0, "maximum": 1 },
+              "width": { "type": "number", "minimum": 0, "maximum": 1 },
+              "height": { "type": "number", "minimum": 0, "maximum": 1 }
+            },
+            "required": ["x", "y", "width", "height"]
+          },
+          "sourceBlockId": { "type": ["string", "null"] }
+        },
+        "required": ["id", "type", "importance", "text", "reason", "explanation", "speech", "boundingBox", "sourceBlockId"]
+      }
+    },
+    "knowledgeCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "question": { "type": "string" },
+        "options": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": { "type": "string" }
+        },
+        "answerIndex": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "explanation": { "type": "string" }
+      },
+      "required": ["question", "options", "answerIndex", "explanation"]
+    }
+  },
+  "required": ["pageSummary", "highlights", "knowledgeCheck"]
+}
