@@ -13,8 +13,7 @@ export default function GuideLine({ targetId, active }: Props) {
       const targetElement = targetId
         ? [...document.querySelectorAll<HTMLElement>("[data-highlight-id]")].find((element) => element.dataset.highlightId === targetId)
         : null;
-      const badge = targetElement?.querySelector<HTMLElement>(".highlight-number");
-      const target = (badge ?? targetElement)?.getBoundingClientRect();
+      const target = targetElement?.getBoundingClientRect();
       if (!workspace || !hand || !target) return setPoints(null);
 
       const from = {
@@ -22,7 +21,7 @@ export default function GuideLine({ targetId, active }: Props) {
         y: hand.top + hand.height / 2 - workspace.top,
       };
       const to = {
-        x: target.left + target.width / 2 - workspace.left,
+        x: target.right - workspace.left,
         y: target.top + target.height / 2 - workspace.top,
       };
       const direction = to.x < from.x ? -1 : 1;
@@ -47,11 +46,10 @@ export default function GuideLine({ targetId, active }: Props) {
     <svg className="guide-line" aria-hidden="true">
       <path
         className="guide-path"
-        d={`M ${points.from.x} ${points.from.y} C ${points.controlA.x} ${points.controlA.y}, ${points.controlB.x} ${points.controlB.y}, ${points.to.x} ${points.to.y}`}
+        d={`M ${points.from.x} ${points.from.y} L ${points.to.x} ${points.to.y}`}
         fill="none"
         stroke="#ff6b55"
         strokeWidth="2.25"
-        strokeDasharray="7 7"
         strokeLinecap="round"
       />
     </svg>

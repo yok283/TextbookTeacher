@@ -4,7 +4,7 @@ This file contains submission-ready copy and the remaining external actions. Rep
 
 ## Submission fields
 
-- **Project name:** Textbook Teacher / 教科書先生
+- **Project name:** Textbook Teacher
 - **Category:** Education
 - **Tagline:** Turn any textbook photo into a grounded mini-lesson that points, explains, and checks understanding.
 - **Repository:** https://github.com/yok283/TextbookTeacher
@@ -16,7 +16,9 @@ This file contains submission-ready copy and the remaining external actions. Rep
 
 Textbook Teacher turns a photo of an existing textbook page into a short, grounded lesson.
 
-The learner scans a page with a phone or uploads an image. On the paired computer, Hikari-sensei identifies up to three educationally important passages and points to their exact locations on the original page. For each passage, she explains the core idea in child-friendly Japanese, highlights how it may appear on a test, contrasts a common misconception with the correct rule, and connects related knowledge. A 30-second active-recall prompt follows each point, and a page-grounded three-choice quiz closes the lesson.
+The learner scans a page with a phone or uploads an image. On the paired computer, Hikari identifies up to three educationally important passages and points to their exact locations on the original page. For each passage, she teaches the core idea in clear spoken English, shows how to apply it, contrasts a common misconception with the correct rule, and connects related knowledge. A 30-second active-recall prompt follows each point, and a page-grounded three-choice quiz closes the lesson.
+
+The deterministic judge demo uses an original English programming textbook page about Python `if`, `elif`, and `else`. It demonstrates top-to-bottom condition tracing, branch order, the `else` fallback, and an application question for `temperature = 25`.
 
 The product is designed to go beyond summarization. Its loop is: **find where to look, understand why it matters, and prove you can answer**.
 
@@ -47,9 +49,9 @@ npm run dev
 ```
 
 1. Open `https://localhost:5173` and accept the local certificate warning.
-2. Choose **30秒デモ** for the deterministic, no-network experience.
+2. Choose **Launch Judge Demo**, then **Run 30s demo**, for the deterministic, no-network experience.
 3. Use the tabs and 30-second recall card, or wait for the demo to open the quiz automatically.
-4. For live analysis, choose **画像をアップロード**, or choose **スマホを接続** and scan the QR code from a phone on the same Wi-Fi.
+4. For live analysis, choose **Upload page**, or choose **Pair phone** and scan the QR code from a phone on the same Wi-Fi.
 
 Production-like mode:
 
@@ -72,7 +74,7 @@ Record at 1080p. Use spoken English or the narration below as English subtitles.
 
 ### 0:15–0:32 — Solution
 
-**Visual:** Click **30秒デモ**.
+**Visual:** Click **Launch Judge Demo**, then **Run 30s demo**.
 
 **Narration:** “Textbook Teacher turns one page photo into a grounded mini-lesson. It finds the passage, explains it with a teacher, and checks understanding.”
 

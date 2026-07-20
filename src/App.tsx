@@ -7,36 +7,110 @@ import StatusPill from "./components/StatusPill";
 import { AnalysisResultSchema, type AnalysisResult, type ServerMessage } from "./types";
 
 const demoAnalysis: AnalysisResult = {
-  pageSummary: "光合成は、植物が光のエネルギーを使って養分をつくるはたらきです。",
-  learningGoal: "光合成の材料と、できるものを説明できる",
-  successCriteria: "光・水・二酸化炭素を使って養分と酸素をつくると自分の言葉で答えられる",
+  pageSummary: "Python uses if, elif, and else to choose one path based on a condition.",
+  learningGoal: "Predict which branch a Python conditional will run",
+  successCriteria: "Trace the conditions from top to bottom and explain why exactly one message is printed",
   highlights: [
-    { id: "photosynthesis-definition", type: "underline", importance: "high", text: "このはたらきを光合成といいます。", reason: "ページの中心となる定義", explanation: "光合成は、光・水・二酸化炭素から植物が養分をつくるしくみです。", examTip: "「光合成とは何か」を説明する記述問題では、光を使って養分をつくることまで書きます。", relatedKnowledge: "光合成を行う場所は、葉の細胞にある葉緑体です。", commonMistake: "呼吸と混同しないこと。光合成は光を使って養分をつくるはたらきです。", checkQuestion: "光合成とは、どんなはたらき？", checkAnswer: "植物が光を使って養分をつくるはたらきです。", speech: "ここが重要です。このはたらきを光合成といいます。", boundingBox: { x: 0.37, y: 0.42, width: 0.47, height: 0.065 }, sourceBlockId: "line-3" },
-    { id: "photosynthesis-inputs", type: "marker", importance: "high", text: "光・水・二酸化炭素が必要", reason: "覚えるべき3つの用語", explanation: "この3つが光合成の材料です。セットで覚えましょう。", examTip: "必要なものを選ぶ問題では、光・水・二酸化炭素の3つを選びます。", relatedKnowledge: "光合成で養分とともに酸素がつくられます。", commonMistake: "酸素は材料ではなく、光合成によってできるものです。", checkQuestion: "光合成に必要なものを3つ言える？", checkAnswer: "光・水・二酸化炭素です。", speech: "次に、必要なものを3つ覚えましょう。光、水、二酸化炭素です。", boundingBox: { x: 0.37, y: 0.52, width: 0.48, height: 0.075 }, sourceBlockId: "callout-1" },
-    { id: "growth", type: "callout", importance: "medium", text: "植物の成長に使われます", reason: "理解を深める補足", explanation: "光合成でできた養分は、植物が成長するためのエネルギーになります。", examTip: "光合成でできた養分の使い道を問われたら、成長や生命活動に使うと答えます。", relatedKnowledge: "余った養分は、でんぷんとして植物の体に蓄えられます。", commonMistake: "できた養分をすべてすぐ使うわけではなく、蓄えられる分もあります。", checkQuestion: "光合成でできた養分は何に使われる？", checkAnswer: "植物の成長や生命活動に使われます。", speech: "できた養分は、植物の成長に使われます。", boundingBox: { x: 0.38, y: 0.59, width: 0.4, height: 0.06 }, sourceBlockId: "callout-2" },
+    {
+      id: "python-if",
+      type: "underline",
+      importance: "high",
+      text: "if temperature >= 30:",
+      reason: "The first decision in the chain",
+      explanation: "Python checks this condition first. If it is true, the indented line below runs and the rest of this chain is skipped.",
+      examTip: "Trace a conditional from the top. Stop as soon as the first true branch is found.",
+      relatedKnowledge: "The colon starts the branch, and indentation shows which statements belong to it.",
+      commonMistake: "Do not read every true-looking branch independently. An if–elif–else chain selects only the first matching branch.",
+      checkQuestion: "What happens when temperature is 32?",
+      checkAnswer: "The program prints Hot, then skips the elif and else branches.",
+      speech: "Start with the if statement. Python tests whether temperature is at least thirty.",
+      boundingBox: { x: 0.083, y: 0.268, width: 0.372, height: 0.06 },
+      sourceBlockId: "code-if",
+    },
+    {
+      id: "python-elif",
+      type: "marker",
+      importance: "high",
+      text: "elif temperature >= 20:",
+      reason: "Order controls which branch wins",
+      explanation: "Elif means “otherwise, if.” Python checks it only when the earlier if condition was false.",
+      examTip: "For temperature 25, the first test is false and this second test is true, so the output is Warm.",
+      relatedKnowledge: "Put the most specific or highest threshold first so a broader condition does not catch the value too early.",
+      commonMistake: "If “temperature >= 20” came first, a temperature of 32 would print Warm and never reach a later >= 30 test.",
+      checkQuestion: "Why is the elif branch checked for temperature 25?",
+      checkAnswer: "Because 25 is not at least 30, so Python continues to the next condition.",
+      speech: "Next comes elif, which Python checks only if the first condition was false.",
+      boundingBox: { x: 0.083, y: 0.39, width: 0.43, height: 0.06 },
+      sourceBlockId: "code-elif",
+    },
+    {
+      id: "python-else",
+      type: "callout",
+      importance: "medium",
+      text: "else:",
+      reason: "The fallback for every remaining case",
+      explanation: "Else has no condition. It runs only when every condition above it is false.",
+      examTip: "A value below 20 reaches else, so the example prints Cool.",
+      relatedKnowledge: "Else is optional, but it is useful when the program needs a safe default path.",
+      commonMistake: "Do not add a condition after else. Use another elif when you need one more test.",
+      checkQuestion: "Which temperatures reach the else branch?",
+      checkAnswer: "Any temperature below 20 reaches else in this program.",
+      speech: "Finally, else catches every value that did not match an earlier condition.",
+      boundingBox: { x: 0.083, y: 0.512, width: 0.105, height: 0.06 },
+      sourceBlockId: "code-else",
+    },
   ],
   knowledgeCheck: {
-    question: "光合成に必要なものは、どの組み合わせ？",
-    options: ["光・水・二酸化炭素", "水・酸素・土", "光・酸素・肥料"],
-    answerIndex: 0,
-    explanation: "植物は、光のエネルギーを使い、水と二酸化炭素から養分をつくります。",
+    kind: "application",
+    question: "What does the program print when temperature = 25?",
+    options: ["Hot", "Warm", "Cool"],
+    answerIndex: 1,
+    explanation: "25 fails the >= 30 test, then passes the >= 20 test, so Python prints Warm.",
+    misconceptionOptionIndex: 2,
+    detectedMisconception: "The learner may be treating else as the default without checking the elif condition first.",
+    reteachStrategy: "short-explanation",
+    reteachExplanation: "Walk from the top: 25 >= 30 is false; 25 >= 20 is true. Stop there and print Warm.",
+    evidenceHighlightId: "python-elif",
+    confidence: "high",
+    needsReview: false,
   },
+  understandingMap: [
+    { concept: "Top-to-bottom evaluation", status: "mastered", evidence: "Checked with a concrete input" },
+    { concept: "First matching branch", status: "review", evidence: "Explain why later branches are skipped" },
+    { concept: "Condition order", status: "review", evidence: "Compare high and broad thresholds" },
+    { concept: "Else fallback", status: "mastered", evidence: "Identified the remaining range" },
+  ],
 };
 
 // Do not invent a subject when image analysis is unavailable.
 const fallbackAnalysis: AnalysisResult = {
-  pageSummary: "この画面の内容を読み取れませんでした。",
-  learningGoal: "読み取れる教材画像を準備する",
-  successCriteria: "ページの四隅と文字がはっきり見える画像を送信できる",
+  pageSummary: "We could not read this textbook page.",
+  learningGoal: "Capture a textbook image that the tutor can read",
+  successCriteria: "Send an image with all four page corners and clear, legible text",
   highlights: [
-    { id: "unreadable-page", type: "callout", importance: "low", text: "画面を読み取れませんでした", reason: "画像解析を完了できなかったため", explanation: "教科書全体が画面に入っているか確認して、もう一度解析してください。", examTip: "文字が読める距離で撮り直してください。", relatedKnowledge: "ページの四隅を画面に入れると位置も正確になります。", commonMistake: "一部分だけを大きく写すと、ページ全体の関係を判断できません。", checkQuestion: "ページの四隅と文字は見えていますか？", checkAnswer: "四隅と文字が見えていれば解析できます。", speech: "画面の内容をまだ読み取れていません。教科書全体が見えるようにして、もう一度解析してください。", boundingBox: null, sourceBlockId: null },
+    { id: "unreadable-page", type: "callout", importance: "low", text: "Page not readable", reason: "The image analysis could not be completed", explanation: "Make sure the whole textbook page is visible, then try the analysis again.", examTip: "Retake the photo from a distance where the text is sharp and readable.", relatedKnowledge: "Including all four page corners also improves highlight placement.", commonMistake: "A close-up of only one section can hide the context needed to explain the page accurately.", checkQuestion: "Can you see all four corners and read the text?", checkAnswer: "If the corners and text are clear, the image is ready to analyze.", speech: "I cannot read this page yet. Please show the whole textbook page clearly and try again.", boundingBox: null, sourceBlockId: null },
   ],
   knowledgeCheck: null,
+  understandingMap: [
+    { concept: "Readable source image", status: "review", evidence: "The page or its text could not be verified" },
+  ],
 };
 
 type Role = "pc" | "mobile";
 type Connection = "connecting" | "connected" | "offline";
 type InsightTab = "important" | "exam" | "related";
+
+const impactStats = [
+  { value: "30s", label: "photo to mini-lesson" },
+  { value: "3x", label: "explain, point, check" },
+  { value: "0", label: "setup for demo mode" },
+];
+
+const lessonSignals = [
+  "Grounded to the photographed page",
+  "Teacher narration with visual pointing",
+  "Quiz closes the learning loop",
+];
 
 function getRoomId() { return new URLSearchParams(window.location.search).get("room")?.toUpperCase() || Math.random().toString(36).slice(2, 8).toUpperCase(); }
 function isPhoneLike() {
@@ -68,13 +142,13 @@ async function copyText(value: string) {
 }
 
 async function imageFileToDataUrl(file: File) {
-  if (!file.type.startsWith("image/")) throw new Error("画像ファイルを選択してください");
+  if (!file.type.startsWith("image/")) throw new Error("Please choose an image file.");
   const objectUrl = URL.createObjectURL(file);
   try {
     const image = await new Promise<HTMLImageElement>((resolve, reject) => {
       const element = new Image();
       element.onload = () => resolve(element);
-      element.onerror = () => reject(new Error("画像を読み込めませんでした"));
+      element.onerror = () => reject(new Error("The image could not be loaded."));
       element.src = objectUrl;
     });
     const maxDimension = 1600;
@@ -161,63 +235,93 @@ function useRoom(role: Role, roomId: string, onMessage: (message: ServerMessage)
 }
 
 function useSpeech() {
+  type SpeechResult = "ended" | "cancelled" | "error" | "unavailable";
   const playedKey = useRef("");
+  const settleRef = useRef<((result: SpeechResult) => void) | null>(null);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const stop = useCallback(() => {
     playedKey.current = "";
+    settleRef.current?.("cancelled");
+    settleRef.current = null;
+    utteranceRef.current = null;
     window.speechSynthesis?.cancel();
   }, []);
-  const speak = useCallback((text: string, key = text) => {
-    if (!text || playedKey.current === key) return;
+  const speak = useCallback((text: string, key = text): Promise<SpeechResult> => {
+    if (!text || playedKey.current === key) return Promise.resolve("cancelled");
     stop();
     playedKey.current = key;
-    if ("speechSynthesis" in window) {
+    if (!("speechSynthesis" in window)) return Promise.resolve("unavailable");
+
+    return new Promise((resolve) => {
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "ja-JP";
-      utterance.rate = 0.96;
+      let settled = false;
+      const settle = (result: SpeechResult) => {
+        if (settled) return;
+        settled = true;
+        if (settleRef.current === settle) settleRef.current = null;
+        if (utteranceRef.current === utterance) utteranceRef.current = null;
+        if (result === "error") playedKey.current = "";
+        resolve(result);
+      };
+      settleRef.current = settle;
+      utteranceRef.current = utterance;
+      utterance.lang = "en-US";
+      utterance.rate = 0.94;
+      utterance.pitch = 1.02;
+      utterance.voice = window.speechSynthesis.getVoices().find((voice) => voice.lang === "en-US")
+        ?? window.speechSynthesis.getVoices().find((voice) => voice.lang.startsWith("en"))
+        ?? null;
+      utterance.onend = () => settle("ended");
+      utterance.onerror = (event) => settle(
+        event.error === "canceled" || event.error === "interrupted" ? "cancelled" : "error",
+      );
       window.speechSynthesis.speak(utterance);
-    }
+    });
   }, [stop]);
   return { speak, stop };
 }
 
 function Header({ role, roomId, connection, peerPresent, onHome }: { role: Role; roomId: string; connection: Connection; peerPresent: boolean; onHome?: () => void }) {
-  return <header className="topbar"><div className="brand"><span className="brand-mark">✦</span><span>教科書先生</span><small>TEXTBOOK TEACHER</small></div><div className="topbar-center"><span className="room-label">ROOM</span><strong>{roomId}</strong>{onHome && <button className="link-button" onClick={onHome}>役割を変更</button>}</div><div className="topbar-status"><StatusPill tone={connection === "connected" ? "green" : connection === "connecting" ? "amber" : "red"}>{connection === "connected" ? "接続中" : connection === "connecting" ? "接続しています" : "再接続中"}</StatusPill>{role === "pc" && <span className="peer-label">スマホ {peerPresent ? "接続済み" : "待機中"}</span>}</div></header>;
+  return <header className="topbar"><div className="brand"><span className="brand-mark">T</span><span>Textbook Teacher</span><small>GROUNDED AI TUTOR</small></div><div className="topbar-center"><span className="room-label">ROOM</span><strong>{roomId}</strong>{onHome && <button className="link-button" onClick={onHome}>Change role</button>}</div><div className="topbar-status"><StatusPill tone={connection === "connected" ? "green" : connection === "connecting" ? "amber" : "red"}>{connection === "connected" ? "Connected" : connection === "connecting" ? "Connecting" : "Reconnecting"}</StatusPill>{role === "pc" && <span className="peer-label">Phone {peerPresent ? "connected" : "waiting"}</span>}</div></header>;
 }
 
 function Landing() {
   const roomId = getRoomId();
   return (
     <main className="landing">
-      <div className="landing-copy">
-        <div className="landing-kicker">LEARNING, MADE ALIVE</div>
-        <h1>教科書そのものが<br /><em>先生になる。</em></h1>
-        <p>スマホでページを映すだけ。AIが大事な箇所を見つけ、<br />ひかり先生が指さし・音声・クイズで理解まで伴走します。</p>
-        <div className="value-pills" aria-label="主な特長">
-          <span><b>01</b> 写真を送る</span>
-          <span><b>02</b> 重要点を解説</span>
-          <span><b>03</b> クイズで定着</span>
+      <img className="landing-hero-image" src="/textbook-teacher-hero.png" alt="" aria-hidden="true" />
+      <div className="landing-shade" />
+      <section className="landing-copy" aria-labelledby="landing-title">
+        <div className="landing-kicker">AI TUTOR FOR REAL TEXTBOOKS</div>
+        <h1 id="landing-title">Textbook Teacher</h1>
+        <p>Point a phone at any textbook page. The app finds what matters, explains it aloud, points to the source, and turns the moment into a quick check for mastery.</p>
+        <div className="impact-row" aria-label="Product impact">
+          {impactStats.map((stat) => <span key={stat.label}><b>{stat.value}</b>{stat.label}</span>)}
+        </div>
+        <div className="signal-list" aria-label="Experience highlights">
+          {lessonSignals.map((signal) => <span key={signal}>{signal}</span>)}
         </div>
         <div className="role-cards">
-          <a className="role-card role-card-pc" href={`/pc?room=${roomId}`}><span className="role-icon">✦</span><strong>30秒デモを体験</strong><small>PCだけですぐに試せます</small><b>→</b></a>
-          <a className="role-card role-card-mobile" href={`/mobile?room=${roomId}`}><span className="role-icon">⌁</span><strong>スマホを接続</strong><small>実際の教科書をカメラで送信</small><b>→</b></a>
+          <a className="role-card role-card-pc" href={`/pc?room=${roomId}`}><span className="role-icon">01</span><strong>Launch Judge Demo</strong><small>Run the full lesson loop on desktop</small><b>Start</b></a>
+          <a className="role-card role-card-mobile" href={`/mobile?room=${roomId}`}><span className="role-icon">02</span><strong>Connect Phone</strong><small>Scan a real textbook into the room</small><b>Pair</b></a>
         </div>
-        <div className="landing-note"><span>●</span> APIキー不要のデモモードを搭載</div>
-      </div>
-      <div className="landing-preview" aria-label="教科書先生の動作イメージ">
-        <div className="preview-top"><span><i /> LIVE LESSON</span><strong>理科・光合成</strong></div>
+        <div className="landing-note"><span /> Demo mode works without an API key. Live analysis uses ChatGPT auth.</div>
+      </section>
+      <section className="landing-preview" aria-label="Textbook Teacher lesson preview">
+        <div className="preview-top"><span><i /> LIVE LESSON</span><strong>PYTHON · CONDITIONALS</strong></div>
         <div className="preview-content">
           <div className="preview-page">
-            <img src="/sample-textbook.svg" alt="" />
+            <img src="/sample-python-textbook.svg" alt="" />
             <span className="preview-highlight preview-highlight-one" />
             <span className="preview-highlight preview-highlight-two" />
           </div>
           <div className="preview-teacher">
-            <span>ここが今日の<br /><b>重要ポイント！</b></span>
+            <span>Start with the<br /><b>first condition!</b></span>
             <img src="/teacher/hikari-pointing.png" alt="" />
           </div>
         </div>
-        <div className="preview-flow"><span className="done">見つける</span><i /><span className="active">わかる</span><i /><span>確かめる</span></div>
-      </div>
+        <div className="preview-flow"><span className="done">Find</span><i /><span className="active">Understand</span><i /><span>Check</span></div>
+      </section>
     </main>
   );
 }
@@ -231,15 +335,15 @@ function MobileQrCode({ value }: { value: string }) {
       .catch(() => { if (!cancelled) setDataUrl(""); });
     return () => { cancelled = true; };
   }, [value]);
-  return dataUrl ? <img className="connect-qr" src={dataUrl} alt="スマホ接続用QRコード" /> : <div className="connect-qr-loading" aria-label="QRコードを生成中">QRコードを生成中…</div>;
+  return dataUrl ? <img className="connect-qr" src={dataUrl} alt="QR code for connecting a phone" /> : <div className="connect-qr-loading" aria-label="Generating QR code">Generating QR code…</div>;
 }
 
 function PcApp() {
   const roomId = useMemo(getRoomId, []);
-  const [imageUrl, setImageUrl] = useState("/sample-textbook.svg");
+  const [imageUrl, setImageUrl] = useState("/sample-python-textbook.svg");
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
   const [source, setSource] = useState<"codex" | "fallback" | null>(null);
-  const [status, setStatus] = useState("デモモードで待機中");
+  const [status, setStatus] = useState("Ready for the judge demo");
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDemo, setIsDemo] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
@@ -265,10 +369,10 @@ function PcApp() {
         setSelectedAnswer(null);
       }
       setStatus(message.status === "processing"
-        ? "画像を解析しています…"
+        ? "Analyzing the page…"
         : message.status === "complete"
-          ? (message.message?.includes("complete") ? "解析が完了しました" : message.message ?? "解析が完了しました")
-          : message.message ?? "解析中…");
+          ? (message.message?.includes("complete") ? "Analysis complete" : message.message ?? "Analysis complete")
+          : message.message ?? "Analyzing…");
     }
     if (message.type === "analysis") {
       const parsed = AnalysisResultSchema.safeParse(message.result);
@@ -278,7 +382,7 @@ function PcApp() {
       setIsPaused(false);
       setShowQuiz(false);
       setSelectedAnswer(null);
-      setStatus(parsed.success && message.source === "codex" ? "解析が完了しました" : parsed.success ? "再撮影ガイドを表示しています" : "解析結果を確認できませんでした");
+      setStatus(parsed.success && message.source === "codex" ? "Analysis complete" : parsed.success ? "Showing the recapture guide" : "The analysis result could not be verified");
     }
     if (message.type === "error") setStatus(message.message);
   }, [stopSpeech]);
@@ -288,11 +392,26 @@ function PcApp() {
   const active = highlights[activeIndex];
   const quiz = analysis?.knowledgeCheck;
   const answerIsCorrect = selectedAnswer !== null && selectedAnswer === quiz?.answerIndex;
-  const teacherState = status.includes("失敗") || status.includes("できません")
+  const selectedIsMisconception = selectedAnswer !== null
+    && quiz?.misconceptionOptionIndex !== null
+    && quiz?.misconceptionOptionIndex !== undefined
+    && selectedAnswer === quiz.misconceptionOptionIndex;
+  const quizEvidenceHighlight = quiz?.evidenceHighlightId
+    ? highlights.find((highlight) => highlight.id === quiz.evidenceHighlightId)
+    : undefined;
+  const quizActiveHighlightId = showQuiz && selectedAnswer !== null
+    ? quizEvidenceHighlight?.id
+    : active?.id;
+  const understandingMap = analysis?.understandingMap ?? [];
+  const reviewMap = selectedAnswer === null || answerIsCorrect
+    ? understandingMap
+    : understandingMap.map((item) =>
+      item.status === "mastered" ? item : { ...item, status: item.status === "misconception" ? "misconception" : "review" });
+  const teacherState = status.includes("failed") || status.includes("could not")
     ? "error"
-    : active && (status.includes("完了") || isDemo)
+    : active && (status.includes("complete") || isDemo)
       ? isPaused ? "pointing" : "speaking"
-      : status.includes("解析")
+      : status.includes("Analyz")
         ? "thinking"
         : active
           ? "pointing"
@@ -305,18 +424,28 @@ function PcApp() {
 
   useEffect(() => {
     if (!active || !analysis || isPaused || showQuiz) return;
-    const narration = `${active.speech} 重要ポイントは、${active.explanation} テストでは、${active.examTip} よくある間違いは、${active.commonMistake} 一緒に覚えることは、${active.relatedKnowledge}`;
-    void speak(narration, `${analysis.pageSummary}:${active.id}`);
-    const timer = window.setTimeout(() => {
+    let disposed = false;
+    let advanced = false;
+    const narration = isDemo
+      ? active.speech
+      : `${active.speech} The key idea is: ${active.explanation} To solve a check question: ${active.examTip} A common mistake is: ${active.commonMistake} Connect this with: ${active.relatedKnowledge}`;
+    const advanceLesson = () => {
+      if (disposed || advanced) return;
+      advanced = true;
       if (activeIndex < analysis.highlights.length - 1) {
         setActiveIndex((index) => index + 1);
       } else {
         setIsPaused(true);
         if (isDemo && analysis.knowledgeCheck) setShowQuiz(true);
       }
-    }, isDemo ? 8_000 : Math.min(18_000, Math.max(9_000, 3_500 + narration.length * 65)));
+    };
+    const demoTimer = isDemo ? window.setTimeout(advanceLesson, 8_000) : undefined;
+    void speak(narration, `${analysis.pageSummary}:${active.id}`).then((result) => {
+      if (result === "ended") advanceLesson();
+    });
     return () => {
-      window.clearTimeout(timer);
+      disposed = true;
+      if (demoTimer) window.clearTimeout(demoTimer);
       stopSpeech();
     };
   }, [analysis, active?.id, activeIndex, isDemo, isPaused, showQuiz, speak, stopSpeech]);
@@ -347,10 +476,10 @@ function PcApp() {
   const runDemo = () => {
     stopSpeech();
     setIsDemo(true);
-    setImageUrl("/sample-textbook.svg");
+    setImageUrl("/sample-python-textbook.svg");
     setAnalysis(demoAnalysis);
     setSource(null);
-    setStatus("デモレッスンを再生中");
+    setStatus("Playing the English demo lesson");
     setActiveIndex(0);
     setIsPaused(false);
     setShowQuiz(false);
@@ -368,7 +497,7 @@ function PcApp() {
       const payload = await response.json() as { result: AnalysisResult; source: "codex" | "fallback" };
       handleMessage({ type: "analysis", result: payload.result, source: payload.source });
     } catch {
-      setStatus("解析サーバーに接続できません。接続を確認してもう一度お試しください。");
+      setStatus("Could not reach the analysis server. Check the connection and try again.");
     }
   };
 
@@ -383,13 +512,13 @@ function PcApp() {
       setIsDemo(false);
       setAnalysis(null);
       setSource(null);
-      setStatus("画像を解析しています…");
+      setStatus("Analyzing the page…");
       setShowQuiz(false);
       setSelectedAnswer(null);
       const sent = send({ type: "analyze", roomId, dataUrl });
       if (!sent) void applyDirectAnalysis(dataUrl);
     } catch {
-      setStatus("画像を読み込めませんでした。JPEG・PNG・WebPを選択してください。");
+      setStatus("The image could not be loaded. Choose a JPEG, PNG, or WebP file.");
     }
   };
 
@@ -437,8 +566,8 @@ function PcApp() {
     if (!quiz || selectedAnswer !== null) return;
     setSelectedAnswer(index);
     const feedback = index === quiz.answerIndex
-      ? `正解です。${quiz.explanation}`
-      : `惜しいです。正解は「${quiz.options[quiz.answerIndex]}」です。${quiz.explanation}`;
+      ? `Correct. ${quiz.explanation}`
+      : `${quiz.detectedMisconception ? `That answer suggests this misconception: ${quiz.detectedMisconception}.` : "Not quite."} The correct answer is ${quiz.options[quiz.answerIndex]}. ${quiz.reteachExplanation ?? quiz.explanation}`;
     void speak(feedback, `${analysis?.pageSummary}:quiz:${index}`);
   };
 
@@ -448,77 +577,76 @@ function PcApp() {
       <Header role="pc" roomId={roomId} connection={connection} peerPresent={peerPresent} onHome={() => { window.location.href = "/"; }} />
       <main className="pc-main">
         <section className="control-strip">
-          <div>
-            <div className="eyebrow">LIVE TEACHING DESK <span className="live-dot" /></div>
-            <h1>見つけて、わかって、<em>自分で答えられる。</em></h1>
+          <div className="lesson-bar-copy">
+            <div className="eyebrow"><span className="live-dot" /> LIVE LESSON</div>
+            <h1>{analysis?.pageSummary ?? "Show a textbook page to begin Hikari's lesson."}</h1>
+          </div>
+          <div className="lesson-progress-compact" aria-label="Lesson progress">
+            <span className={analysis ? "done" : "active"}><b>1</b> Find</span>
+            <i />
+            <span className={analysis && !showQuiz ? "active" : analysis ? "done" : ""}><b>2</b> Understand</span>
+            <i />
+            <span className={showQuiz ? "active" : ""}><b>3</b> Check</span>
           </div>
           <div className="toolbar">
             <span className={`subscription-badge ${llmReady === true ? "ready" : llmReady === false ? "error" : ""}`}>
-              <i />{llmReady === true ? `${llmModel} + ChatGPT` : llmReady === false ? "ChatGPT認証が必要" : "認証を確認中"}
+              <i />{llmReady === true ? `${llmModel} + ChatGPT` : llmReady === false ? "ChatGPT sign-in required" : "Checking sign-in"}
             </span>
             <input ref={uploadInputRef} type="file" accept="image/*" hidden onChange={handlePcImageUpload} />
-            <button className="button button-secondary" onClick={() => uploadInputRef.current?.click()}>画像をアップロード</button>
-            <button className="button button-secondary" onClick={shareMobileLink}>スマホを接続</button>
-            <button className="button button-primary" onClick={runDemo}>✦ 30秒デモ</button>
+            <button className="button button-secondary" onClick={() => uploadInputRef.current?.click()}>Upload page</button>
+            <button className="button button-secondary" onClick={shareMobileLink}>Pair phone</button>
+            <button className="button button-primary" onClick={runDemo}>Run 30s demo</button>
           </div>
         </section>
 
-        <section className="workspace">
-          <GuideLine targetId={active?.id} active={!showQuiz && Boolean(active) && (teacherState === "pointing" || teacherState === "speaking")} />
-          <div className="lesson-panel">
-            <div className="panel-heading">
-              <div><span className="panel-kicker">PAGE SCANNER</span><h2>教科書の重要ポイント</h2></div>
-              <StatusPill tone={isDemo ? "amber" : peerPresent ? "green" : "gray"}>{isDemo ? "審査用デモ" : peerPresent ? "スマホ映像" : "スマホ待機中"}</StatusPill>
-            </div>
-            <div className="viewer-wrap">
-              <PageViewer imageUrl={imageUrl} highlights={highlights} activeId={showQuiz ? undefined : active?.id} />
-              <div className="viewer-caption">
-                <span>{isDemo ? "サンプル教材 — 理科・光合成" : imageUrl.startsWith("data:") ? "スマートフォンから受信中" : "スマホを接続するとここに表示"}</span>
-                <span>{analysis ? `${highlights.length} 箇所を発見` : "解析待ち"}</span>
+        <section className={`workspace classroom-workspace ${showQuiz ? "is-quiz" : ""}`}>
+          <GuideLine targetId={quizActiveHighlightId} active={Boolean(quizActiveHighlightId) && (!showQuiz || selectedAnswer !== null) && (teacherState === "pointing" || teacherState === "speaking")} />
+          <div className="classroom-stage">
+            <section className="smartboard-panel">
+              <div className="smartboard-heading">
+                <div>
+                  <span className="panel-kicker">LIVE SOURCE BOARD</span>
+                  <h2>Key textbook passage</h2>
+                </div>
+                <StatusPill tone={isDemo ? "amber" : peerPresent ? "green" : "gray"}>{isDemo ? "JUDGE DEMO" : peerPresent ? "PHONE LIVE" : "WAITING FOR PHONE"}</StatusPill>
               </div>
-            </div>
-            <div className="scan-status">
-              <span className={`status-orb ${analysis ? "ready" : status.includes("解析") ? "busy" : ""}`} />
-              <span>{status}</span>
-              {analysis?.pageSummary && <strong className="page-summary">{analysis.pageSummary}</strong>}
-              {(source || isDemo) && <small>{isDemo ? "DEMO" : source === "codex" ? "CODEX AI" : "RETRY GUIDE"}</small>}
-            </div>
+              <div className="smartboard-screen">
+                <PageViewer imageUrl={imageUrl} highlights={highlights} activeId={quizActiveHighlightId} />
+              </div>
+            </section>
+
+            <aside className="teacher-presence">
+              <div className="teacher-presence-head">
+                <div><span className="panel-kicker">LIVE TUTOR</span><h2>Hikari</h2></div>
+                <span className="teacher-mood">{showQuiz ? "CHECKING" : active ? "TEACHING" : "READY"}</span>
+              </div>
+              <div className="teacher-presence-art">
+                <Teacher state={teacherState} />
+              </div>
+              <div className="teacher-presence-caption">
+                <span>{active ? `POINT ${activeIndex + 1}` : "READY"}</span>
+                <b>{active ? "Teaching from the source" : "Waiting for a page"}</b>
+              </div>
+            </aside>
           </div>
 
-          <aside className="teacher-panel">
-            <div className="teacher-panel-top">
-              <div><span className="panel-kicker">YOUR TEACHER</span><h2>ひかり先生</h2></div>
-              <span className="teacher-mood">{showQuiz ? "理解度チェック" : active ? "解説中" : "待機中"}</span>
-            </div>
-
-            {analysis && (
-              <div className="lesson-goal" title={`できたらOK：${analysis.successCriteria}`}>
-                <b>今日のゴール</b>
-                <span>{analysis.learningGoal}</span>
-                <small>できたらOK：{analysis.successCriteria}</small>
-              </div>
-            )}
-
-            <div className="learning-track" aria-label="学習の流れ">
-              <span className={analysis ? "done" : "active"}><b>1</b> 見つける</span>
-              <i />
-              <span className={analysis && !showQuiz ? "active" : analysis ? "done" : ""}><b>2</b> わかる</span>
-              <i />
-              <span className={showQuiz ? "active" : ""}><b>3</b> 確かめる</span>
-            </div>
-
+          <section className="chalkboard" aria-label={showQuiz ? "Knowledge check" : "Tutor explanation"}>
             {showQuiz && quiz ? (
-              <div className="quiz-card">
-                <div className="quiz-kicker">QUICK CHECK</div>
-                <h3>{quiz.question}</h3>
-                <div className="quiz-options">
+              <div className="chalkboard-quiz-layout">
+                <div className="chalkboard-quiz-lead">
+                  <span className="chalk-label">QUICK CHECK</span>
+                  <h2>{quiz.question}</h2>
+                  <p>Use the tutor's explanation and choose the best answer.</p>
+                  <button className="chalk-review" onClick={() => { setShowQuiz(false); setSelectedAnswer(null); moveToHighlight(0); }}>Review lesson</button>
+                </div>
+                <div className="chalkboard-quiz-options">
                   {quiz.options.map((option, index) => {
                     const isCorrect = selectedAnswer !== null && index === quiz.answerIndex;
                     const isWrong = selectedAnswer === index && index !== quiz.answerIndex;
                     return (
                       <button
                         key={option}
-                        className={`quiz-option ${isCorrect ? "correct" : ""} ${isWrong ? "wrong" : ""}`}
+                        className={`chalk-quiz-option ${isCorrect ? "correct" : ""} ${isWrong ? "wrong" : ""}`}
                         onClick={() => selectAnswer(index)}
                         disabled={selectedAnswer !== null}
                       >
@@ -527,83 +655,125 @@ function PcApp() {
                     );
                   })}
                 </div>
-                {selectedAnswer !== null && (
-                  <div className={`quiz-feedback ${answerIsCorrect ? "correct" : "wrong"}`}>
-                    <strong>{answerIsCorrect ? "正解！しっかり理解できています。" : "惜しい！もう一度ポイントを確認しよう。"}</strong>
-                    <p>{quiz.explanation}</p>
+                <div className={`chalkboard-quiz-feedback ${selectedAnswer === null ? "waiting" : answerIsCorrect ? "correct" : "wrong"}`}>
+                  <span className="chalk-label">TUTOR FEEDBACK</span>
+                  {selectedAnswer === null ? (
+                    <>
+                      <p>Choose an answer and Hikari will explain the reasoning.</p>
+                      {quiz.kind === "misconception" && <small>This checks your mental model, not simple copying.</small>}
+                    </>
+                  ) : (
+                    <>
+                      <strong>{answerIsCorrect ? "Correct — you traced the program accurately." : selectedIsMisconception ? "We found a misconception. Let's reframe it." : "Not quite. Let's return to the evidence."}</strong>
+                      {answerIsCorrect ? (
+                        <p>{quiz.explanation}</p>
+                      ) : (
+                        <>
+                          {quiz.detectedMisconception && <p><b>Diagnosis:</b> {quiz.detectedMisconception}</p>}
+                          <p><b>{quiz.reteachStrategy === "diagram" ? "Visual explanation" : quiz.reteachStrategy === "analogy" ? "New analogy" : "Short explanation"}:</b> {quiz.reteachExplanation ?? quiz.explanation}</p>
+                        </>
+                      )}
+                      <div className="grounding-note">
+                        <span>{quiz.confidence === "low" || quiz.needsReview ? "REVIEW NEEDED" : "SOURCE GROUNDED"}</span>
+                        <p>{quizEvidenceHighlight ? `Evidence: “${quizEvidenceHighlight.text}”` : "Evidence: highlighted passage on the page"}</p>
+                      </div>
+                      {reviewMap.length > 0 && (
+                        <div className="understanding-map" aria-label="Understanding map">
+                          {reviewMap.slice(0, 4).map((item) => (
+                            <div key={`${item.concept}-${item.evidence}`} className={`map-item map-${item.status}`}>
+                              <span>{item.status === "mastered" ? "MASTERED" : item.status === "misconception" ? "MISCONCEPTION" : "REVIEW"}</span>
+                              <b>{item.concept}</b>
+                              <small>{item.evidence}</small>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
+            ) : active ? (
+              <div className="chalkboard-lesson-layout">
+                <div className="chalkboard-summary" aria-live="polite">
+                  <div className="chalkboard-summary-heading">
+                    <span className="chalk-label">POINT {activeIndex + 1}</span>
+                    <h2>{active.speech.replace(/^This is important[.:]\s*/i, "")}</h2>
                   </div>
-                )}
-                <button className="quiz-review" onClick={() => { setShowQuiz(false); setSelectedAnswer(null); moveToHighlight(0); }}>← 解説を見直す</button>
+                  <div className="chalkboard-summary-body">
+                    <img className="chalk-leaf" src="/chalk-leaf.png" alt="" aria-hidden="true" />
+                    <div className="chalkboard-summary-copy">
+                      <b>{active.reason}</b>
+                      <p>{active.explanation}</p>
+                      <small className="source-chip">SOURCE: {active.text}</small>
+                    </div>
+                  </div>
+                </div>
+                <div className="chalkboard-insights">
+                  <div className="chalk-tabs" role="tablist" aria-label="Explanation type">
+                    <button className={insightTab === "important" ? "active" : ""} onClick={() => setInsightTab("important")} role="tab" aria-selected={insightTab === "important"}>KEY IDEA</button>
+                    <button className={insightTab === "exam" ? "active" : ""} onClick={() => setInsightTab("exam")} role="tab" aria-selected={insightTab === "exam"}>APPLY IT</button>
+                    <button className={insightTab === "related" ? "active" : ""} onClick={() => setInsightTab("related")} role="tab" aria-selected={insightTab === "related"}>CONNECT</button>
+                  </div>
+                  <div className="chalk-insight-panel" role="tabpanel" aria-live="polite">
+                    <span>{insightTab === "important" ? "THE CORE IDEA" : insightTab === "exam" ? "HOW TO APPLY IT" : "HOW IT CONNECTS"}</span>
+                    <p>{insightTab === "important" ? active.explanation : insightTab === "exam" ? active.examTip : active.relatedKnowledge}</p>
+                  </div>
+                </div>
+                <div className="chalkboard-check">
+                  <span>30-SECOND CHECK</span>
+                  <b>{active.checkQuestion}</b>
+                  {isDemo ? (
+                    <div className="chalk-answer-list" aria-label="Conditional trace">
+                      {["Check from top", "Stop at first true", "Run one branch"].map((answer, index) => (
+                        <div key={answer}><i>{index + 1}</i><strong>{answer}</strong><small>✓</small></div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p>{showCheckAnswer ? active.checkAnswer : "Think first, then reveal the answer."}</p>
+                  )}
+                  <button type="button" onClick={startQuiz}>Start knowledge check <b>›</b></button>
+                </div>
               </div>
             ) : (
-              <>
-                <div className="teacher-stage">
-                  <Teacher state={teacherState} />
-                  <div className="speech-bubble" aria-live="polite">
-                    {active ? (
-                      <>
-                        <span className="bubble-tag">POINT {activeIndex + 1} / {highlights.length} · {active.reason}</span>
-                        <strong>{active.speech}</strong>
-                        <div className="insight-tabs" role="tablist" aria-label="解説の種類">
-                          <button className={insightTab === "important" ? "active" : ""} onClick={() => setInsightTab("important")} role="tab" aria-selected={insightTab === "important"}>重要</button>
-                          <button className={insightTab === "exam" ? "active" : ""} onClick={() => setInsightTab("exam")} role="tab" aria-selected={insightTab === "exam"}>テスト</button>
-                          <button className={insightTab === "related" ? "active" : ""} onClick={() => setInsightTab("related")} role="tab" aria-selected={insightTab === "related"}>一緒に理解</button>
-                        </div>
-                        <div className={`insight-panel insight-${insightTab}`} role="tabpanel">
-                          <p>{insightTab === "important" ? active.explanation : insightTab === "exam" ? active.examTip : active.relatedKnowledge}</p>
-                          {insightTab === "exam" && <small><b>つまずき注意</b>{active.commonMistake}</small>}
-                        </div>
-                        <button
-                          className={`micro-check ${showCheckAnswer ? "revealed" : ""}`}
-                          onClick={() => {
-                            const next = !showCheckAnswer;
-                            setShowCheckAnswer(next);
-                            if (next) void speak(`答えは、${active.checkAnswer}`, `${analysis?.pageSummary}:${active.id}:check`);
-                          }}
-                          aria-expanded={showCheckAnswer}
-                        >
-                          <span>30秒チェック</span>
-                          <b>{active.checkQuestion}</b>
-                          <em>{showCheckAnswer ? active.checkAnswer : "考えてから答えを見る"}</em>
-                        </button>
-                      </>
-                    ) : (
-                      <><span className="bubble-tag">準備OK</span><strong>ページを映すと、<br />大事なところを探します。</strong></>
-                    )}
-                  </div>
-                </div>
-                <div className="lesson-controls">
-                  <div className="lesson-dots" aria-label="解説ポイント">
-                    {highlights.map((highlight, index) => (
-                      <button key={highlight.id} className={index === activeIndex ? "active" : ""} onClick={() => moveToHighlight(index)} aria-label={`ポイント${index + 1}`} />
-                    ))}
-                  </div>
-                  <div className="playback-buttons">
-                    <button onClick={() => moveToHighlight(activeIndex - 1)} disabled={!active || activeIndex === 0} aria-label="前のポイント">‹</button>
-                    <button onClick={togglePlayback} disabled={!active} aria-label={isPaused ? "再生" : "一時停止"}>{isPaused ? "▶" : "Ⅱ"}</button>
-                    <button onClick={() => moveToHighlight(activeIndex + 1)} disabled={!active || activeIndex === highlights.length - 1} aria-label="次のポイント">›</button>
-                  </div>
-                  <button className="quiz-start" onClick={startQuiz} disabled={!quiz}>理解度チェック →</button>
-                </div>
-                <div className="keyboard-hint">← → ポイント切替　Space 再生・停止</div>
-              </>
+              <div className="chalkboard-ready">
+                <span className="chalk-label">READY</span>
+                <h2>Show a page to begin the tutor's explanation.</h2>
+                <p>Key passages, application tips, connected knowledge, and a quick check will appear here.</p>
+              </div>
             )}
-          </aside>
+
+          </section>
+
+          <footer className="classroom-footer">
+            <div className="scan-status">
+              <span className={`status-orb ${analysis ? "ready" : status.includes("Analyz") ? "busy" : ""}`} />
+              <span>{status}</span>
+              {analysis?.pageSummary && <strong className="page-summary">{analysis.pageSummary}</strong>}
+              {(source || isDemo) && <small>{isDemo ? "DEMO" : source === "codex" ? "CODEX AI" : "RETRY GUIDE"}</small>}
+            </div>
+            <div className="classroom-source-meta">
+              <span>{isDemo ? "SAMPLE TEXTBOOK · PYTHON CONDITIONALS" : imageUrl.startsWith("data:") ? "LIVE PAGE FROM PHONE" : "PAIR A PHONE TO SHARE A PAGE"}</span>
+            </div>
+            <div className="classroom-footer-actions">
+              <button type="button" onClick={togglePlayback} disabled={!active}>{isPaused ? "Resume voice" : "Pause voice"}</button>
+              <button type="button" onClick={() => setShowConnect(true)}>Connect</button>
+            </div>
+          </footer>
         </section>
       </main>
 
       {showConnect && (
         <div className="modal-backdrop" onClick={() => setShowConnect(false)}>
           <div className="connect-modal" onClick={(event) => event.stopPropagation()}>
-            <button className="modal-close" onClick={() => setShowConnect(false)} aria-label="閉じる">×</button>
+            <button className="modal-close" onClick={() => setShowConnect(false)} aria-label="Close">×</button>
             <span className="modal-kicker">CONNECT YOUR PHONE</span>
-            <h2>スマホを同じルームに接続</h2>
+            <h2>Join this room from your phone</h2>
             <div className="room-code">{roomId}</div>
             <div className="connect-qr-wrap"><MobileQrCode value={mobileUrl} /></div>
-            <p>スマホのブラウザで、次のURLを開いてください。</p>
+            <p>Open this URL in your phone's browser.</p>
             <code>{mobileUrl}</code>
-            <button className="button button-primary" onClick={() => void copyText(mobileUrl)}>URLをコピー</button>
-            <small>同じWi-Fiに接続した端末で開くと、カメラ映像を受信できます。</small>
+            <button className="button button-primary" onClick={() => void copyText(mobileUrl)}>Copy URL</button>
+            <small>Use a device on the same Wi-Fi network to share the camera feed.</small>
           </div>
         </div>
       )}
@@ -615,7 +785,7 @@ function MobileApp() {
   const roomId = useMemo(getRoomId, []);
   const [videoReady, setVideoReady] = useState(false);
   const [cameraError, setCameraError] = useState("");
-  const [status, setStatus] = useState("接続しています…");
+  const [status, setStatus] = useState("Connecting…");
   const [sending, setSending] = useState(false);
   const [lessonComplete, setLessonComplete] = useState(false);
   const [selectedImageUrl, setSelectedImageUrl] = useState("");
@@ -624,15 +794,15 @@ function MobileApp() {
   const streamRef = useRef<MediaStream | null>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const handleMessage = useCallback((message: ServerMessage) => {
-    if (message.type === "joined") setStatus(message.peerPresent ? "PCに接続しました" : "PCの接続を待っています…");
-    if (message.type === "peer") setStatus(message.connected ? "PCに接続しました" : "PCが切断されました。再接続中…");
+    if (message.type === "joined") setStatus(message.peerPresent ? "Connected to the lesson desk" : "Waiting for the lesson desk…");
+    if (message.type === "peer") setStatus(message.connected ? "Connected to the lesson desk" : "Lesson desk disconnected. Reconnecting…");
     if (message.type === "analysis-status") {
       setSending(message.status === "processing");
-      if (message.status === "error") setStatus(message.message ?? "解析を完了できませんでした");
+      if (message.status === "error") setStatus(message.message ?? "The analysis could not be completed");
     }
     if (message.type === "analysis") {
       setLessonComplete(true);
-      setStatus(message.source === "codex" ? "PCで先生の解説が始まりました" : "PCに再撮影ガイドを表示しました");
+      setStatus(message.source === "codex" ? "The English lesson has started on the desktop" : "A recapture guide is shown on the desktop");
     }
   }, []);
   const { connection, peerPresent, send } = useRoom("mobile", roomId, handleMessage);
@@ -641,11 +811,11 @@ function MobileApp() {
     setVideoReady(false);
     setCameraError("");
     if (!window.isSecureContext && !["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)) {
-      setCameraError("このURLはHTTPのため、スマホのブラウザがカメラを許可できません。PC画面に表示されたHTTPSのスマホ用URLを開いてください。");
+      setCameraError("This HTTP page cannot request phone camera access. Open the HTTPS phone URL shown on the desktop.");
       return;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
-      setCameraError("このブラウザではカメラを利用できません。最新版のSafariまたはChromeでHTTPSのURLを開いてください。");
+      setCameraError("This browser cannot use the camera. Open the HTTPS URL in the latest Safari or Chrome.");
       return;
     }
     try {
@@ -660,7 +830,7 @@ function MobileApp() {
     } catch {
       streamRef.current?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
-      setCameraError("カメラを起動できませんでした。ブラウザのカメラ許可を確認し、HTTPSのURLで再度お試しください。");
+      setCameraError("The camera could not start. Check browser permission and reopen the HTTPS URL.");
     }
   };
   useEffect(() => { void startCamera(); return () => { streamRef.current?.getTracks().forEach((track) => track.stop()); streamRef.current = null; }; }, []);
@@ -684,22 +854,22 @@ function MobileApp() {
       setSelectedImageUrl(dataUrl);
       setCameraError("");
       setLessonComplete(false);
-      setStatus("選択した画像をPCへ送信しました");
+      setStatus("The selected image was sent to the lesson desk");
       if (!send({ type: "frame", roomId, dataUrl, capturedAt: Date.now() })) {
-        setStatus("PCとの接続を待っています…");
+        setStatus("Waiting for the lesson desk…");
       }
     } catch {
-      setCameraError("画像を読み込めませんでした。JPEG・PNG・WebPを選択してください。");
+      setCameraError("The image could not be loaded. Choose a JPEG, PNG, or WebP file.");
     }
   };
   const analyze = () => {
     if (selectedImageUrl) {
       setSending(true);
       setLessonComplete(false);
-      setStatus("選択した画像を解析しています…");
+      setStatus("Analyzing the selected image…");
       if (!send({ type: "analyze", roomId, dataUrl: selectedImageUrl })) {
         setSending(false);
-        setStatus("PCとの接続を待っています…");
+        setStatus("Waiting for the lesson desk…");
       }
       return;
     }
@@ -709,13 +879,13 @@ function MobileApp() {
     canvas.getContext("2d")?.drawImage(video, 0, 0, canvas.width, canvas.height);
     setSending(true);
     setLessonComplete(false);
-    setStatus("ページを解析しています…");
+    setStatus("Analyzing the page…");
     if (!send({ type: "analyze", roomId, dataUrl: canvas.toDataURL("image/jpeg", 0.78) })) {
       setSending(false);
-      setStatus("PCとの接続を待っています…");
+      setStatus("Waiting for the lesson desk…");
     }
   };
-  return <div className="app-shell mobile-shell"><div className="mobile-brand"><span className="brand-mark">✦</span><div><strong>教科書先生</strong><small>スマホカメラ</small></div><StatusPill tone={connection === "connected" ? "green" : "amber"}>{connection === "connected" ? "接続中" : "接続中…"}</StatusPill></div><main className="mobile-main"><div className="mobile-intro"><span className="eyebrow">ROOM {roomId}</span><h1>教科書を<br /><em>映してください。</em></h1><p>{status}</p></div><div className="camera-card"><div className="camera-window">{selectedImageUrl ? <img className="camera-image-preview" src={selectedImageUrl} alt="選択した教科書画像" /> : <video ref={videoRef} className={videoReady ? "camera-video" : "camera-video camera-video-hidden"} playsInline muted />}{!videoReady && !selectedImageUrl && <div className="camera-placeholder"><span>⌁</span><strong>カメラを準備中</strong></div>}<div className="camera-corners" /><div className="camera-label">LIVE CAMERA</div></div><canvas ref={canvasRef} hidden /><div className="camera-actions"><input ref={imageInputRef} type="file" accept="image/*" hidden onChange={handleMobileImageSelection} /><button className="button button-primary button-large" onClick={analyze} disabled={(!videoReady && !selectedImageUrl) || sending}>{sending ? "解析中…" : selectedImageUrl ? "この画像を解析する  →" : "このページを解析する  →"}</button><button className="button button-ghost" onClick={() => imageInputRef.current?.click()}>写真を選ぶ</button><button className="button button-ghost" onClick={() => void startCamera()}>カメラを再起動</button></div></div>{cameraError && <div className="mobile-alert"><span>!</span>{cameraError}</div>}<div className="mobile-steps"><div className="mobile-step active"><span>01</span><strong>映す</strong></div><i /><div className={`mobile-step ${peerPresent ? "active" : ""}`}><span>02</span><strong>送る</strong></div><i /><div className={`mobile-step ${lessonComplete ? "active" : ""}`}><span>03</span><strong>学ぶ</strong></div></div></main><footer className="mobile-footer">PC画面で先生の解説を見てください <span>✦</span></footer></div>;
+  return <div className="app-shell mobile-shell"><div className="mobile-brand"><span className="brand-mark">T</span><div><strong>Textbook Teacher</strong><small>phone scanner</small></div><StatusPill tone={connection === "connected" ? "green" : "amber"}>{connection === "connected" ? "Connected" : "Connecting…"}</StatusPill></div><main className="mobile-main"><div className="mobile-intro"><span className="eyebrow">ROOM {roomId}</span><h1>Frame the page.<br /><em>We teach from it.</em></h1><p>{status}</p></div><div className="camera-card"><div className="camera-window">{selectedImageUrl ? <img className="camera-image-preview" src={selectedImageUrl} alt="Selected textbook page" /> : <video ref={videoRef} className={videoReady ? "camera-video" : "camera-video camera-video-hidden"} playsInline muted />}{!videoReady && !selectedImageUrl && <div className="camera-placeholder"><span>SCAN</span><strong>Preparing camera</strong></div>}<div className="camera-corners" /><div className="camera-label">LIVE CAMERA</div><div className="camera-guide-copy">Keep all four page corners visible</div></div><canvas ref={canvasRef} hidden /><div className="camera-actions"><input ref={imageInputRef} type="file" accept="image/*" hidden onChange={handleMobileImageSelection} /><button className="button button-primary button-large" onClick={analyze} disabled={(!videoReady && !selectedImageUrl) || sending}>{sending ? "Analyzing…" : selectedImageUrl ? "Analyze this image" : "Analyze this page"}</button><button className="button button-ghost" onClick={() => imageInputRef.current?.click()}>Choose photo</button><button className="button button-ghost" onClick={() => void startCamera()}>Restart</button></div></div>{cameraError && <div className="mobile-alert"><span>!</span>{cameraError}</div>}<div className="mobile-steps"><div className="mobile-step active"><span>01</span><strong>Frame</strong></div><i /><div className={`mobile-step ${peerPresent ? "active" : ""}`}><span>02</span><strong>Send</strong></div><i /><div className={`mobile-step ${lessonComplete ? "active" : ""}`}><span>03</span><strong>Learn</strong></div></div></main><footer className="mobile-footer">Watch the tutor on the desktop lesson desk</footer></div>;
 }
 
 export default function App() { const role = getRole(); return role === "pc" ? <PcApp /> : role === "mobile" ? <MobileApp /> : <Landing />; }

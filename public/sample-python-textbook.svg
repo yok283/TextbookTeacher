@@ -1,0 +1,77 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="paperShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#3d4554" flood-opacity=".14"/>
+    </filter>
+    <linearGradient id="codePanel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17233d"/>
+      <stop offset="1" stop-color="#233556"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="#e9eef5"/>
+  <rect x="42" y="32" width="1116" height="836" rx="10" fill="#fffdf8" stroke="#ccd5df" stroke-width="4" filter="url(#paperShadow)"/>
+
+  <text x="84" y="100" fill="#18243d" font-family="Georgia, serif" font-size="44" font-weight="bold">Python Decisions</text>
+  <text x="84" y="145" fill="#4776b4" font-family="Arial, sans-serif" font-size="24" font-weight="bold">if, elif, and else</text>
+  <text x="1113" y="94" text-anchor="end" fill="#738096" font-family="Arial, sans-serif" font-size="18">UNIT 04 · CONTROL FLOW</text>
+  <path d="M84 171H1116" stroke="#d8e0e8" stroke-width="3"/>
+
+  <rect x="78" y="205" width="642" height="520" rx="14" fill="url(#codePanel)"/>
+  <circle cx="111" cy="236" r="7" fill="#ff7a68"/>
+  <circle cx="135" cy="236" r="7" fill="#f3c65a"/>
+  <circle cx="159" cy="236" r="7" fill="#64c08c"/>
+  <text x="686" y="242" text-anchor="end" fill="#9fb0ca" font-family="Arial, sans-serif" font-size="16">weather_advice.py</text>
+
+  <rect x="100" y="241" width="445" height="54" rx="6" fill="#5f86bb" opacity=".22"/>
+  <text x="105" y="282" fill="#f8d878" font-family="'Courier New', monospace" font-size="31" font-weight="bold">if</text>
+  <text x="153" y="282" fill="#f4f7fb" font-family="'Courier New', monospace" font-size="31">temperature &gt;= 30:</text>
+  <text x="145" y="337" fill="#9fd6ff" font-family="'Courier New', monospace" font-size="30">print</text>
+  <text x="240" y="337" fill="#f4f7fb" font-family="'Courier New', monospace" font-size="30">(</text>
+  <text x="260" y="337" fill="#a7df9c" font-family="'Courier New', monospace" font-size="30">"Hot"</text>
+  <text x="355" y="337" fill="#f4f7fb" font-family="'Courier New', monospace" font-size="30">)</text>
+
+  <rect x="100" y="351" width="516" height="54" rx="6" fill="#49b8b1" opacity=".22"/>
+  <text x="105" y="392" fill="#f8d878" font-family="'Courier New', monospace" font-size="31" font-weight="bold">elif</text>
+  <text x="194" y="392" fill="#f4f7fb" font-family="'Courier New', monospace" font-size="31">temperature &gt;= 20:</text>
+  <text x="145" y="447" fill="#9fd6ff" font-family="'Courier New', monospace" font-size="30">print</text>
+  <text x="240" y="447" fill="#f4f7fb" font-family="'Courier New', monospace" font-size="30">(</text>
+  <text x="260" y="447" fill="#a7df9c" font-family="'Courier New', monospace" font-size="30">"Warm"</text>
+  <text x="375" y="447" fill="#f4f7fb" font-family="'Courier New', monospace" font-size="30">)</text>
+
+  <rect x="100" y="461" width="126" height="54" rx="6" fill="#e49a58" opacity=".26"/>
+  <text x="105" y="502" fill="#f8d878" font-family="'Courier New', monospace" font-size="31" font-weight="bold">else:</text>
+  <text x="145" y="557" fill="#9fd6ff" font-family="'Courier New', monospace" font-size="30">print</text>
+  <text x="240" y="557" fill="#f4f7fb" font-family="'Courier New', monospace" font-size="30">(</text>
+  <text x="260" y="557" fill="#a7df9c" font-family="'Courier New', monospace" font-size="30">"Cool"</text>
+  <text x="375" y="557" fill="#f4f7fb" font-family="'Courier New', monospace" font-size="30">)</text>
+
+  <path d="M121 594v82" stroke="#7086a8" stroke-width="3" stroke-dasharray="7 8"/>
+  <text x="145" y="625" fill="#bdc9da" font-family="Arial, sans-serif" font-size="19">Indentation groups each action</text>
+  <text x="145" y="657" fill="#8295b2" font-family="Arial, sans-serif" font-size="17">Only the first matching branch runs.</text>
+
+  <rect x="758" y="205" width="358" height="208" rx="12" fill="#eef6ff" stroke="#b8d1ee" stroke-width="2"/>
+  <text x="790" y="248" fill="#34699d" font-family="Arial, sans-serif" font-size="17" font-weight="bold" letter-spacing="2">READ TOP TO BOTTOM</text>
+  <circle cx="812" cy="294" r="21" fill="#4776b4"/>
+  <text x="812" y="301" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="18" font-weight="bold">1</text>
+  <text x="850" y="301" fill="#26364e" font-family="Arial, sans-serif" font-size="22">Test the if condition.</text>
+  <circle cx="812" cy="348" r="21" fill="#3da59d"/>
+  <text x="812" y="355" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="18" font-weight="bold">2</text>
+  <text x="850" y="355" fill="#26364e" font-family="Arial, sans-serif" font-size="22">Stop at the first true branch.</text>
+
+  <rect x="758" y="438" width="358" height="287" rx="12" fill="#fff5dc" stroke="#efd28b" stroke-width="2"/>
+  <text x="790" y="481" fill="#a86d22" font-family="Arial, sans-serif" font-size="17" font-weight="bold" letter-spacing="2">TRACE IT</text>
+  <text x="790" y="526" fill="#26364e" font-family="Arial, sans-serif" font-size="24" font-weight="bold">temperature = 25</text>
+  <text x="790" y="574" fill="#566273" font-family="Arial, sans-serif" font-size="20">25 &gt;= 30</text>
+  <text x="1038" y="574" text-anchor="end" fill="#c25d52" font-family="Arial, sans-serif" font-size="20" font-weight="bold">FALSE</text>
+  <path d="M790 594H1084" stroke="#eadbb7" stroke-width="2"/>
+  <text x="790" y="629" fill="#566273" font-family="Arial, sans-serif" font-size="20">25 &gt;= 20</text>
+  <text x="1038" y="629" text-anchor="end" fill="#2f9871" font-family="Arial, sans-serif" font-size="20" font-weight="bold">TRUE</text>
+  <rect x="790" y="656" width="294" height="44" rx="7" fill="#2f9871"/>
+  <text x="937" y="685" text-anchor="middle" fill="white" font-family="'Courier New', monospace" font-size="20" font-weight="bold">OUTPUT: Warm</text>
+
+  <rect x="78" y="757" width="1038" height="74" rx="10" fill="#f4f6f8"/>
+  <text x="105" y="790" fill="#4776b4" font-family="Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="1">QUICK CHECK</text>
+  <text x="105" y="817" fill="#29384e" font-family="Arial, sans-serif" font-size="21">What would the program print if temperature were 18? Explain the path.</text>
+  <text x="1090" y="817" text-anchor="end" fill="#8b96a7" font-family="Arial, sans-serif" font-size="18">p. 37</text>
+</svg>

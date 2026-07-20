@@ -93,11 +93,6 @@ function detectPrintedCyanBoxes(image: HTMLImageElement): DisplayBox[] {
   return boxes;
 }
 
-/**
- * Vision models sometimes return a whole exercise region for an underline.
- * Keep the reliable top-left anchor, but reduce oversized regions to the
- * actual first text line so the visual underline does not land in the margin.
- */
 function displayBoxFor(highlight: Highlight, printedBoxes: DisplayBox[]): DisplayBox | null {
   const source = highlight.boundingBox;
   if (!source) return null;
@@ -107,7 +102,7 @@ function displayBoxFor(highlight: Highlight, printedBoxes: DisplayBox[]): Displa
   let width = clamp(source.width, 0.012, 1 - x);
   let height = clamp(source.height, 0.012, 1 - y);
 
-  if (highlight.type === "marker" && width < 0.16 && height < 0.14) {
+  if (width < 0.16 && height < 0.14) {
     const center = { x: x + width / 2, y: y + height / 2 };
     const nearest = printedBoxes
       .map((box) => {
@@ -118,21 +113,13 @@ function displayBoxFor(highlight: Highlight, printedBoxes: DisplayBox[]): Displa
         return { box, deltaX, deltaY, score: distance + sizePenalty };
       })
       .sort((a, b) => a.score - b.score)[0];
-    if (nearest && nearest.deltaX < 0.07 && nearest.deltaY < 0.07 && nearest.score < 0.095) {
+    if (nearest && nearest.deltaX < 0.045 && nearest.deltaY < 0.045 && nearest.score < 0.065) {
       ({ x, y, width, height } = nearest.box);
     }
   }
 
-  if (highlight.type === "underline") {
-    if (height > 0.055) width *= 0.82;
-    height = Math.min(height, 0.034);
-  } else if (highlight.type === "marker") {
-    height = Math.min(height, 0.1);
-  } else {
-    height = Math.min(height, 0.12);
-  }
-
   width = clamp(width, 0.012, 1 - x);
+  height = clamp(height, 0.012, 1 - y);
   return { x, y, width, height };
 }
 
@@ -221,7 +208,7 @@ export default function PageViewer({ imageUrl, highlights, activeId, onLoaded }:
   return (
     <div className="page-stage" ref={stageRef}>
       <div className="page-grid" />
-      <img ref={imageRef} className="page-image" src={imageUrl} alt="受信した教科書ページ" onLoad={(event) => {
+      <img ref={imageRef} className="page-image" src={imageUrl} alt="Textbook page received for the lesson" onLoad={(event) => {
         const image = event.currentTarget;
         setNatural({ width: image.naturalWidth || 4, height: image.naturalHeight || 3 });
         setPrintedBoxes(detectPrintedCyanBoxes(image));
@@ -240,7 +227,7 @@ export default function PageViewer({ imageUrl, highlights, activeId, onLoaded }:
               style={{ left: `${box.x * 100}%`, top: `${box.y * 100}%`, width: `${box.width * 100}%`, height: `${box.height * 100}%` }}
             >
               {isActive && <span className="highlight-number">{index + 1}</span>}
-              {highlight.type === "callout" && isActive && <span className="callout-label">重要</span>}
+              {highlight.type === "callout" && isActive && <span className="callout-label">KEY</span>}
             </div>
           );
         })}
@@ -257,8 +244,8 @@ export default function PageViewer({ imageUrl, highlights, activeId, onLoaded }:
             }}
           >
             <div className="focus-lens-head">
-              <span>POINTを拡大</span>
-              <button onClick={() => setShowFocus(false)} aria-label="拡大表示を閉じる">×</button>
+              <span>ZOOMED PASSAGE</span>
+              <button onClick={() => setShowFocus(false)} aria-label="Close zoomed passage">×</button>
             </div>
             <div className="focus-crop">
               {focusImageUrl && <img
@@ -282,11 +269,11 @@ export default function PageViewer({ imageUrl, highlights, activeId, onLoaded }:
             onClick={() => setShowFocus(true)}
             style={{ left: focusOnLeft ? "12px" : undefined, right: focusOnLeft ? undefined : "12px" }}
           >
-            ⊕ 注目箇所を拡大
+            ⊕ Zoom passage
           </button>
         )
       )}
-      {highlights.length === 0 && <div className="scan-hint"><span>✦</span> 教科書を映すと、重要箇所を探します</div>}
+      {highlights.length === 0 && <div className="scan-hint"><span>✦</span> Show a textbook page to find the key passages</div>}
     </div>
   );
 }

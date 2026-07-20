@@ -46,6 +46,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "kind": { "enum": ["memory", "understanding", "application", "misconception"] },
         "question": { "type": "string" },
         "options": {
           "type": "array",
@@ -54,10 +55,32 @@
           "items": { "type": "string" }
         },
         "answerIndex": { "type": "integer", "minimum": 0, "maximum": 2 },
-        "explanation": { "type": "string" }
+        "explanation": { "type": "string" },
+        "misconceptionOptionIndex": { "type": ["integer", "null"], "minimum": 0, "maximum": 2 },
+        "detectedMisconception": { "type": ["string", "null"] },
+        "reteachStrategy": { "enum": ["diagram", "analogy", "short-explanation", null] },
+        "reteachExplanation": { "type": ["string", "null"] },
+        "evidenceHighlightId": { "type": ["string", "null"] },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "needsReview": { "type": "boolean" }
       },
-      "required": ["question", "options", "answerIndex", "explanation"]
+      "required": ["kind", "question", "options", "answerIndex", "explanation", "misconceptionOptionIndex", "detectedMisconception", "reteachStrategy", "reteachExplanation", "evidenceHighlightId", "confidence", "needsReview"]
+    },
+    "understandingMap": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "concept": { "type": "string" },
+          "status": { "enum": ["mastered", "review", "misconception"] },
+          "evidence": { "type": "string" }
+        },
+        "required": ["concept", "status", "evidence"]
+      }
     }
   },
-  "required": ["pageSummary", "learningGoal", "successCriteria", "highlights", "knowledgeCheck"]
+  "required": ["pageSummary", "learningGoal", "successCriteria", "highlights", "knowledgeCheck", "understandingMap"]
 }

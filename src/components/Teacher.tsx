@@ -4,8 +4,8 @@ type TeacherProps = { state: TeacherState };
 const generatedPoseByState: Record<TeacherState, string> = {
   idle: "/teacher/hikari-idle.png",
   thinking: "/teacher/hikari-thinking.png",
-  pointing: "/teacher/hikari-pointing.png",
-  speaking: "/teacher/hikari-speaking.png",
+  pointing: "/teacher/hikari-classroom.png",
+  speaking: "/teacher/hikari-classroom.png",
   error: "/teacher/hikari-idle.png",
 };
 
@@ -24,7 +24,7 @@ export default function Teacher({ state }: TeacherProps) {
             key={pose}
             className="teacher-generated-image"
             src={generatedPoseByState[pose]}
-            alt="教科書を解説する先生"
+            alt="Hikari, the textbook tutor"
           />
         </div>
       </div>

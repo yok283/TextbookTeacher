@@ -55,10 +55,23 @@ const HighlightSchema = z.object({
   sourceBlockId: z.string().nullable().optional(),
 });
 const KnowledgeCheckSchema = z.object({
+  kind: z.enum(["memory", "understanding", "application", "misconception"]).default("memory"),
   question: z.string(),
   options: z.array(z.string()).length(3),
   answerIndex: z.number().int().min(0).max(2),
   explanation: z.string(),
+  misconceptionOptionIndex: z.number().int().min(0).max(2).nullable().optional(),
+  detectedMisconception: z.string().nullable().optional(),
+  reteachStrategy: z.enum(["diagram", "analogy", "short-explanation"]).nullable().optional(),
+  reteachExplanation: z.string().nullable().optional(),
+  evidenceHighlightId: z.string().nullable().optional(),
+  confidence: z.enum(["high", "medium", "low"]).default("high"),
+  needsReview: z.boolean().default(false),
+});
+const UnderstandingMapItemSchema = z.object({
+  concept: z.string(),
+  status: z.enum(["mastered", "review", "misconception"]),
+  evidence: z.string(),
 });
 const AnalysisResultSchema = z.object({
   pageSummary: z.string(),
@@ -66,33 +79,37 @@ const AnalysisResultSchema = z.object({
   successCriteria: z.string(),
   highlights: z.array(HighlightSchema).min(1).max(3),
   knowledgeCheck: KnowledgeCheckSchema.nullable().optional(),
+  understandingMap: z.array(UnderstandingMapItemSchema).max(5).optional().default([]),
 });
 type AnalysisResult = z.infer<typeof AnalysisResultSchema>;
 
 // Never claim a subject that is not visible in the submitted image.
 const fallbackResult: AnalysisResult = {
-  pageSummary: "この画面の内容を読み取れませんでした。",
-  learningGoal: "教科書の文字が読める画像を準備する",
-  successCriteria: "ページ全体と文字がはっきり見える画像を送信できる",
+  pageSummary: "We could not read this textbook page.",
+  learningGoal: "Capture a textbook image that the tutor can read",
+  successCriteria: "Send an image with all four page corners and clear, legible text",
   highlights: [
     {
       id: "unreadable-page",
       type: "callout",
       importance: "low",
-      text: "画面を読み取れませんでした",
-      reason: "画像解析を完了できなかったため",
-      explanation: "教科書全体が画面に入っているか確認して、もう一度解析してください。",
-      examTip: "画像を撮り直してから、教科書に書かれた重要語句を確認しましょう。",
-      relatedKnowledge: "ページ全体と文字がはっきり写ると、より正確に解説できます。",
-      commonMistake: "ページの一部だけを大きく写すと、文脈や位置を正しく判断できません。",
-      checkQuestion: "ページの四隅と文字は、はっきり写っていますか？",
-      checkAnswer: "四隅が入り、文字を読める明るさと距離なら準備完了です。",
-      speech: "画面の内容をまだ読み取れていません。教科書全体が見えるようにして、もう一度解析してください。",
+      text: "Page not readable",
+      reason: "The image analysis could not be completed",
+      explanation: "Make sure the whole textbook page is visible, then try the analysis again.",
+      examTip: "Retake the photo from a distance where the text is sharp and readable.",
+      relatedKnowledge: "Including all four page corners also improves highlight placement.",
+      commonMistake: "A close-up of only one section can hide the context needed to explain the page accurately.",
+      checkQuestion: "Can you see all four corners and read the text?",
+      checkAnswer: "If the corners and text are clear, the image is ready to analyze.",
+      speech: "I cannot read this page yet. Please show the whole textbook page clearly and try again.",
       boundingBox: null,
       sourceBlockId: null,
     },
   ],
   knowledgeCheck: null,
+  understandingMap: [
+    { concept: "Readable source image", status: "review", evidence: "The page or its text could not be verified" },
+  ],
 };
 
 function send(ws: WebSocket, payload: unknown) {
@@ -147,9 +164,9 @@ const CODEX_DISABLED_FEATURES = [
   "shell_snapshot",
 ] as const;
 const ANALYSIS_PROMPT = [
-  "Analyze the attached textbook page as a Japanese tutor.",
+  "Analyze the attached textbook page as a warm, concise English-speaking tutor.",
   "Return only JSON matching the provided schema; do not include markdown or commentary.",
-  "Use Japanese for every user-facing string.",
+  "Use natural English for every user-facing string, even if the submitted textbook is written in another language.",
   "Set learningGoal to one observable lesson objective and successCriteria to one concrete action the learner should be able to perform after the lesson.",
   "Select exactly three educationally distinct visible points when the page contains enough material.",
   "Base every statement on the submitted image only; never assume the page is about a particular subject when it is not visible.",
@@ -168,7 +185,11 @@ const ANALYSIS_PROMPT = [
   "When a noun phrase is visibly replaced by a pronoun, prefer highlighting the replacement pronoun and explain the complete mapping in explanation, examTip, and relatedKnowledge. Do not select the source noun phrase as a standalone point unless it teaches a different rule.",
   "Before returning JSON, re-check every boundingBox against the full image dimensions and reject or correct any box that falls in a blank margin or does not visibly contain highlight.text.",
   "If you cannot verify an exact text location, return boundingBox null. A missing box is preferable to an approximate or misleading box.",
-  "Create one grounded three-choice knowledgeCheck that verifies the page's central idea. Set answerIndex to the zero-based correct option and explain the answer briefly.",
+  "Create one grounded three-choice knowledgeCheck that verifies the page's central idea. Prefer kind='misconception' or kind='application' when the page supports it; otherwise use kind='memory' or kind='understanding'.",
+  "If one option represents a plausible misconception, set misconceptionOptionIndex to that option, detectedMisconception to the misunderstanding in English, reteachStrategy to diagram, analogy, or short-explanation, reteachExplanation to a different way of teaching the same concept, and evidenceHighlightId to the highlight id that grounds the correction.",
+  "If the answer relies on uncertain OCR or a weak visual region, set confidence='low' and needsReview=true; otherwise use high or medium. The UI will show low confidence as confirmation needed.",
+  "Create understandingMap with 3 to 5 concept-level records using statuses mastered, review, or misconception. Use concise English evidence such as 'Checked with an application question', 'Needs a reason in the learner’s own words', or a predicted misconception from the knowledgeCheck.",
+  "Set answerIndex to the zero-based correct option and explain the answer briefly.",
   "Use type underline, marker, or callout and importance high, medium, or low.",
 ].join(" ");
 
@@ -261,10 +282,22 @@ function detectColoredBoxes(imagePath: string): Promise<string> {
   const scriptPath = join(process.cwd(), "tools", "detect_colored_boxes.py");
   if (!existsSync(scriptPath)) return Promise.resolve("");
 
-  return new Promise((resolve) => {
+  const pythonCandidates = process.env.PYTHON_BIN?.trim()
+    ? [process.env.PYTHON_BIN.trim()]
+    : process.platform === "win32"
+      ? ["python", "py"]
+      : ["python3", "python"];
+
+  const tryPython = (index: number): Promise<string> => new Promise((resolve) => {
+    const pythonBin = pythonCandidates[index];
+    if (!pythonBin) {
+      resolve("");
+      return;
+    }
+
     let output = "";
     let settled = false;
-    const child = spawn(process.env.PYTHON_BIN?.trim() || "python", [scriptPath, imagePath], {
+    const child = spawn(pythonBin, [scriptPath, imagePath], {
       cwd: process.cwd(),
       shell: false,
       stdio: ["ignore", "pipe", "ignore"],
@@ -284,7 +317,7 @@ function detectColoredBoxes(imagePath: string): Promise<string> {
       if (settled) return;
       settled = true;
       clearTimeout(timeout);
-      resolve("");
+      resolve(tryPython(index + 1));
     });
     child.on("close", (code) => {
       if (settled) return;
@@ -293,6 +326,8 @@ function detectColoredBoxes(imagePath: string): Promise<string> {
       resolve(code === 0 && output.trim() !== "[]" ? output.trim() : "");
     });
   });
+
+  return tryPython(0);
 }
 
 function runCodexProcess(imagePath: string, outputPath: string, coloredBoxes: string): Promise<void> {
@@ -420,16 +455,16 @@ async function runAnalysis(dataUrl: string): Promise<AnalysisRun> {
 
 function fallbackMessage(reason?: AnalysisFallbackReason): string {
   const messages: Record<AnalysisFallbackReason, string> = {
-    busy: "別のページを解析中です。少し待ってからもう一度お試しください。",
-    "invalid-image": "画像形式を読み取れませんでした。別の写真でお試しください。",
-    "cli-unavailable": "解析機能を起動できませんでした。設定を確認してください。",
-    "auth-required": "解析機能の認証が必要です。Codexへログインしてください。",
-    "model-unavailable": "GPT-5.6を利用できません。依存関係を更新し、ChatGPTプランのモデル利用状況を確認してください。",
-    timeout: "解析に時間がかかりました。もう一度お試しください。",
-    "process-failed": "解析を完了できませんでした。もう一度お試しください。",
-    "invalid-output": "解析結果を読み取れませんでした。もう一度お試しください。",
+    busy: "Another page is being analyzed. Please wait a moment and try again.",
+    "invalid-image": "The image format could not be read. Try a different photo.",
+    "cli-unavailable": "The analysis service could not start. Check the setup and try again.",
+    "auth-required": "Live analysis requires Codex sign-in.",
+    "model-unavailable": "GPT-5.6 is unavailable. Update dependencies and check model access on the ChatGPT plan.",
+    timeout: "The analysis took too long. Please try again.",
+    "process-failed": "The analysis could not be completed. Please try again.",
+    "invalid-output": "The analysis result could not be read. Please try again.",
   };
-  return reason ? messages[reason] : "解析を完了できませんでした。";
+  return reason ? messages[reason] : "The analysis could not be completed.";
 }
 
 app.get("/api/health", (_req, res) => res.json({
@@ -530,7 +565,7 @@ wss.on("connection", (socket) => {
           message: analysis.source === "codex" ? "Codex analysis complete" : fallbackMessage(analysis.fallbackReason),
         });
       } else if (peer && (message.type === "frame" || message.type === "analyze")) {
-        send(socket, { type: "error", message: "画像データを読み取れませんでした。JPEG・PNG・WebPを選択してください。" });
+        send(socket, { type: "error", message: "The image data could not be read. Choose a JPEG, PNG, or WebP file." });
       }
     } catch {
       send(socket, { type: "error", message: "Unable to process message" });

@@ -1,12 +1,12 @@
-# Textbook Teacher / 教科書先生
+# Textbook Teacher
 
 > Turn one textbook photo into a grounded mini-lesson: find the exact passage, explain it aloud, prevent common mistakes, and verify understanding.
 
 ![Textbook Teacher — the textbook itself becomes the teacher](public/og.png)
 
-Textbook Teacher is a local-first learning experience built for the **Education** track of OpenAI Build Week. A learner photographs a textbook page on a phone. On the paired computer, Hikari-sensei highlights up to three exact passages, explains why each matters in child-friendly Japanese, calls out likely test questions and misconceptions, and finishes with a grounded three-choice quiz.
+Textbook Teacher is a local-first learning experience built for the **Education** track of OpenAI Build Week. A learner photographs a textbook page on a phone. On the paired computer, Hikari highlights up to three exact passages, teaches each one in clear spoken English, calls out likely assessment questions and misconceptions, and finishes with a grounded three-choice quiz.
 
-The reliable 30-second demo works without network access or an API key. Live textbook analysis uses **GPT-5.6 Sol through Codex CLI**, authenticated with the user's ChatGPT plan rather than an OpenAI API key.
+The reliable 30-second demo uses an original English sample page about Python conditionals and works without network access or an API key. Live textbook analysis uses **GPT-5.6 Sol through Codex CLI**, authenticated with the user's ChatGPT plan rather than an OpenAI API key.
 
 ## Why it matters
 
@@ -26,9 +26,9 @@ npx codex login
 npm run dev
 ```
 
-Open `https://localhost:5173`, accept the local development certificate warning, and choose **30秒デモ**. The demo automatically reaches the quiz in about 30 seconds.
+Open `https://localhost:5173`, accept the local development certificate warning, and choose **Launch Judge Demo** or **Run 30s demo**. The demo automatically reaches the quiz in about 30 seconds.
 
-For a live scan, choose **スマホを接続**, open the QR code on a phone connected to the same Wi-Fi, photograph a textbook page, and start analysis. You can also upload an image directly from the computer.
+For a live scan, choose **Connect Phone** or **Pair phone**, open the QR code on a phone connected to the same Wi-Fi, photograph a textbook page, and start analysis. You can also choose **Upload page** on the computer.
 
 See [HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md) for the ready-to-use Devpost description, test instructions, and a time-coded English video script.
 
@@ -108,7 +108,7 @@ Copy `.env.example` to `.env` and set only what you need:
 | `SECURE_PORT` | HTTPS server port | `PORT + 1` |
 | `CODEX_BIN` | Optional Codex CLI override | bundled local CLI, then `PATH` |
 | `CODEX_MODEL` | Codex analysis model | `gpt-5.6-sol` |
-| `PYTHON_BIN` | Optional Python executable for box detection | `python` |
+| `PYTHON_BIN` | Optional Python executable for box detection | `python3` on macOS/Linux, `python` on Windows |
 
 Live analysis accepts only the ChatGPT auth mode saved by `npx codex login`. The server removes `OPENAI_API_KEY` and `CODEX_API_KEY` from the analysis child process, so it cannot silently switch to API-key billing.
 
@@ -130,7 +130,7 @@ Codex was the primary engineering partner throughout the Build Week workflow, no
 - **Design iteration:** Browser-based visual QA exposed wrong route selection, oversized bounding boxes, teacher guide lines crossing the artwork, and an inaccurate crop lens. Codex traced each issue through real screenshots and refined the UI.
 - **Education design:** We made the key decision to require an observable learning goal, success criteria, common misconceptions, active recall, and a final grounded quiz instead of showing generic summaries.
 - **Human judgment:** The creator selected the education problem, approved the three-stage pedagogy, supplied real textbook test images, judged whether highlights and explanations were instructionally correct, and chose the privacy and subscription-only constraints.
-- **GPT-5.6 contribution:** GPT-5.6 Sol now performs the live multimodal reasoning: it identifies the shortest educationally meaningful visible text, returns normalized coordinates, writes Japanese explanations, and creates a source-grounded check under a strict schema.
+- **GPT-5.6 contribution:** GPT-5.6 Sol now performs the live multimodal reasoning: it identifies the shortest educationally meaningful visible text, returns normalized coordinates, writes clear English explanations, and creates a source-grounded check under a strict schema.
 
 ### Build Week evidence
 
@@ -162,16 +162,16 @@ The health response reports the selected model, Codex executable, auth mode, and
 
 ## Demo controls
 
-- **30秒デモ** — starts the deterministic judge demo and automatically opens the final quiz.
-- **画像をアップロード** — analyzes a real page from the computer.
-- **スマホを接続** — shows a LAN-safe HTTPS QR code.
+- **Run 30s demo** — starts the deterministic English judge demo and automatically opens the final quiz.
+- **Upload page** — analyzes a real page from the computer.
+- **Pair phone** — shows a LAN-safe HTTPS QR code.
 - Arrow keys — move between teaching points.
 - Space — pause or resume narration.
-- **理解度チェック** — open the final page-grounded quiz.
+- **Start knowledge check** — opens the final page-grounded quiz.
 
 ## 日本語
 
-教科書先生は、手元の教材をその場で「個別レッスン」に変えるローカルファーストの学習体験です。スマートフォンで教科書ページを撮影すると、PC画面のひかり先生が重要箇所を元ページ上で指し示し、やさしい言葉と音声で解説します。各ポイントでは「重要」「テスト」「一緒に理解」「よくある間違い」「30秒チェック」を段階的に提示し、最後はページ内容に基づく3択クイズで理解を確かめます。
+Textbook Teacherは、手元の教材をその場で英語の「個別レッスン」に変えるローカルファーストの学習体験です。スマートフォンで教科書ページを撮影すると、PC画面のHikari先生が重要箇所を元ページ上で指し示し、英語表示と英語音声で解説します。審査用デモには、自作の英語Python教材「if, elif, and else」を収録しています。
 
 審査用の30秒デモはAPIキーもネットワークも不要です。実教材の解析では、プロジェクトに固定したCodex CLIからGPT-5.6 Solを使い、`npx codex login`で保存されたChatGPT認証だけを許可します。
 
@@ -183,7 +183,7 @@ npx codex login
 npm run dev
 ```
 
-PCで `https://localhost:5173` を開き、まず「30秒デモ」を押してください。実教材を試す場合は「スマホを接続」のQRコード、または「画像をアップロード」を使います。
+PCで `https://localhost:5173` を開き、まず「Launch Judge Demo」または「Run 30s demo」を押してください。実教材を試す場合は「Pair phone」のQRコード、または「Upload page」を使います。
 
 ## License
 

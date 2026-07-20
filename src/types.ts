@@ -32,10 +32,24 @@ export const HighlightSchema = z.object({
 });
 
 export const KnowledgeCheckSchema = z.object({
+  kind: z.enum(["memory", "understanding", "application", "misconception"]).default("memory"),
   question: z.string(),
   options: z.array(z.string()).length(3),
   answerIndex: z.number().int().min(0).max(2),
   explanation: z.string(),
+  misconceptionOptionIndex: z.number().int().min(0).max(2).nullable().optional(),
+  detectedMisconception: z.string().nullable().optional(),
+  reteachStrategy: z.enum(["diagram", "analogy", "short-explanation"]).nullable().optional(),
+  reteachExplanation: z.string().nullable().optional(),
+  evidenceHighlightId: z.string().nullable().optional(),
+  confidence: z.enum(["high", "medium", "low"]).default("high"),
+  needsReview: z.boolean().default(false),
+});
+
+export const UnderstandingMapItemSchema = z.object({
+  concept: z.string(),
+  status: z.enum(["mastered", "review", "misconception"]),
+  evidence: z.string(),
 });
 
 export const AnalysisResultSchema = z.object({
@@ -44,11 +58,13 @@ export const AnalysisResultSchema = z.object({
   successCriteria: z.string(),
   highlights: z.array(HighlightSchema).min(1).max(3),
   knowledgeCheck: KnowledgeCheckSchema.nullable().optional(),
+  understandingMap: z.array(UnderstandingMapItemSchema).max(5).optional().default([]),
 });
 
 export type AnalysisResult = z.infer<typeof AnalysisResultSchema>;
 export type Highlight = z.infer<typeof HighlightSchema>;
 export type KnowledgeCheck = z.infer<typeof KnowledgeCheckSchema>;
+export type UnderstandingMapItem = z.infer<typeof UnderstandingMapItemSchema>;
 
 export type ClientMessage =
   | { type: "join"; roomId: string; role: "pc" | "mobile" }
