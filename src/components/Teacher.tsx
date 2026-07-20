@@ -1,12 +1,14 @@
 type TeacherState = "idle" | "thinking" | "pointing" | "speaking" | "error";
 type TeacherProps = { state: TeacherState };
 
+// A single real-teacher portrait keeps the tutor recognisable while the
+// state-specific motion communicates what she is doing.
 const generatedPoseByState: Record<TeacherState, string> = {
-  idle: "/teacher/hikari-idle.png",
-  thinking: "/teacher/hikari-thinking.png",
-  pointing: "/teacher/hikari-classroom.png",
-  speaking: "/teacher/hikari-classroom.png",
-  error: "/teacher/hikari-idle.png",
+  idle: "/teacher/japanese-teacher.png",
+  thinking: "/teacher/japanese-teacher.png",
+  pointing: "/teacher/japanese-teacher.png",
+  speaking: "/teacher/japanese-teacher.png",
+  error: "/teacher/japanese-teacher.png",
 };
 
 /** AI-generated pose variants with a lightweight Live2D-like motion layer. */
@@ -24,7 +26,7 @@ export default function Teacher({ state }: TeacherProps) {
             key={pose}
             className="teacher-generated-image"
             src={generatedPoseByState[pose]}
-            alt="Hikari, the textbook tutor"
+            alt="黒髪の日本人の先生"
           />
         </div>
       </div>

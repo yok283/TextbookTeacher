@@ -158,6 +158,7 @@ em { color: var(--coral); font-style: normal; }
 .camera-placeholder { position:absolute; inset:0; z-index:1; display:grid; place-items:center; align-content:center; gap:2px; }
 .camera-corners { z-index:2; }
 .camera-label { z-index:3; }
+.camera-label-captured { color:#0b3b2e; background:#b7f1d9e8; }
 .camera-actions .button-ghost { flex:0 0 auto; }
 
 .connect-qr-wrap { display:grid; place-items:center; width:fit-content; margin:14px auto 16px; padding:10px; border:1px solid #e7eaf1; border-radius:14px; background:#fff; box-shadow:0 6px 18px #27385e12; }
@@ -2318,6 +2319,72 @@ body {
   transform:none;
 }
 
+/* Real-teacher presence and an unmistakable "thinking" state during analysis. */
+.teacher-presence .teacher-generated-image {
+  animation:none;
+}
+
+.teacher-presence .teacher-thinking .teacher-generated-image {
+  animation:teacher-real-thinking 2.1s ease-in-out infinite;
+}
+
+.teacher-presence .teacher-speaking .teacher-generated-image {
+  animation:teacher-real-speaking 2.4s ease-in-out infinite;
+}
+
+.teacher-mood.is-thinking {
+  color:#596fa8;
+  background:#edf1ff;
+}
+
+.teacher-thinking-message {
+  position:absolute;
+  z-index:4;
+  top:8px;
+  right:8px;
+  left:8px;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  column-gap:7px;
+  align-items:center;
+  padding:9px 10px;
+  color:#314564;
+  border:1px solid #d7e0f4;
+  border-radius:11px;
+  background:#fffffff2;
+  box-shadow:0 8px 18px #34486a16;
+}
+
+.teacher-thinking-message > span {
+  grid-row:1 / 3;
+  color:#687fbc;
+  font-size:16px;
+  animation:teacher-thought-spark 1.25s ease-in-out infinite;
+}
+
+.teacher-thinking-message strong { font-size:11px; line-height:1.25; }
+.teacher-thinking-message small { margin-top:2px; color:#738199; font-size:8px; line-height:1.35; }
+
+@keyframes teacher-real-thinking {
+  0%,100% { transform:translate3d(0,0,0) rotate(0deg); }
+  50% { transform:translate3d(0,-7px,0) rotate(-.35deg); }
+}
+
+@keyframes teacher-real-speaking {
+  0%,100% { transform:translate3d(-1px,0,0) rotate(-.18deg); }
+  50% { transform:translate3d(1px,-3px,0) rotate(.18deg); }
+}
+
+@keyframes teacher-thought-spark {
+  50% { transform:scale(1.25) rotate(18deg); opacity:.56; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teacher-presence .teacher-thinking .teacher-generated-image,
+  .teacher-presence .teacher-speaking .teacher-generated-image,
+  .teacher-thinking-message > span { animation:none; }
+}
+
 .teacher-presence-art .teacher-pointing .hand-anchor,
 .teacher-presence-art .teacher-speaking .hand-anchor {
   left:10%;
@@ -2998,5 +3065,103 @@ body {
 
   .map-item {
     padding:5px 6px;
+  }
+}
+
+/* Explanation language switch */
+.language-toggle {
+  display:inline-grid;
+  grid-template-columns:1fr 1fr;
+  flex:none;
+  padding:3px;
+  border:1px solid #d8e0ea;
+  border-radius:9px;
+  background:#edf2f7;
+}
+
+.language-toggle button {
+  min-width:58px;
+  min-height:32px;
+  padding:5px 9px;
+  color:#697586;
+  border-radius:6px;
+  background:transparent;
+  font-size:10px;
+  font-weight:800;
+  line-height:1;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+
+.language-toggle button.active {
+  color:#fff;
+  background:#17365c;
+  box-shadow:0 3px 8px #10243f2b;
+}
+
+.language-toggle button:focus-visible {
+  outline:3px solid #71a5d955;
+  outline-offset:2px;
+}
+
+/* Keep all generated copy available inside the chalkboard instead of clipping it. */
+.chalkboard-lesson-layout {
+  min-height:0;
+  overflow:hidden;
+}
+
+.chalkboard-summary,
+.chalk-insight-panel,
+.chalkboard-check {
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  scrollbar-color:#d7dfce99 transparent;
+  scrollbar-width:thin;
+}
+
+.chalkboard-summary h2,
+.chalkboard-summary > b,
+.chalkboard-summary-copy > b,
+.chalkboard-summary p,
+.chalk-insight-panel p,
+.chalkboard-check b {
+  display:block;
+  overflow:visible;
+  -webkit-line-clamp:unset;
+}
+
+.chalk-insight-panel {
+  justify-content:flex-start;
+}
+
+.chalkboard-summary::-webkit-scrollbar,
+.chalk-insight-panel::-webkit-scrollbar,
+.chalkboard-check::-webkit-scrollbar {
+  width:7px;
+}
+
+.chalkboard-summary::-webkit-scrollbar-thumb,
+.chalk-insight-panel::-webkit-scrollbar-thumb,
+.chalkboard-check::-webkit-scrollbar-thumb {
+  border:2px solid transparent;
+  border-radius:999px;
+  background:#d7dfce99;
+  background-clip:padding-box;
+}
+
+@media (max-width:1180px) {
+  .control-strip {
+    padding-inline:18px;
+  }
+
+  .control-strip .toolbar {
+    gap:6px;
+  }
+
+  .language-toggle button {
+    min-width:50px;
+    padding-inline:7px;
   }
 }

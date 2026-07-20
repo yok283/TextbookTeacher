@@ -65,16 +65,18 @@ export type AnalysisResult = z.infer<typeof AnalysisResultSchema>;
 export type Highlight = z.infer<typeof HighlightSchema>;
 export type KnowledgeCheck = z.infer<typeof KnowledgeCheckSchema>;
 export type UnderstandingMapItem = z.infer<typeof UnderstandingMapItemSchema>;
+export type LessonLanguage = "en" | "ja";
 
 export type ClientMessage =
   | { type: "join"; roomId: string; role: "pc" | "mobile" }
   | { type: "frame"; roomId: string; dataUrl: string; capturedAt: number }
-  | { type: "analyze"; roomId: string; dataUrl: string };
+  | { type: "language"; roomId: string; language: LessonLanguage }
+  | { type: "analyze"; roomId: string; dataUrl: string; language?: LessonLanguage };
 
 export type ServerMessage =
   | { type: "joined"; roomId: string; role: "pc" | "mobile"; peerPresent: boolean }
   | { type: "peer"; role: "pc" | "mobile"; connected: boolean }
   | { type: "frame"; dataUrl: string; capturedAt: number }
-  | { type: "analysis-status"; status: "processing" | "complete" | "error"; message?: string }
-  | { type: "analysis"; result: AnalysisResult; source: "codex" | "fallback"; fallbackReason?: string }
+  | { type: "analysis-status"; status: "processing" | "complete" | "error"; message?: string; language?: LessonLanguage }
+  | { type: "analysis"; result: AnalysisResult; source: "codex" | "fallback"; fallbackReason?: string; language?: LessonLanguage }
   | { type: "error"; message: string };

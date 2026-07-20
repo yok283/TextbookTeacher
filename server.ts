@@ -82,9 +82,10 @@ const AnalysisResultSchema = z.object({
   understandingMap: z.array(UnderstandingMapItemSchema).max(5).optional().default([]),
 });
 type AnalysisResult = z.infer<typeof AnalysisResultSchema>;
+type LessonLanguage = "en" | "ja";
 
 // Never claim a subject that is not visible in the submitted image.
-const fallbackResult: AnalysisResult = {
+const fallbackResultEn: AnalysisResult = {
   pageSummary: "We could not read this textbook page.",
   learningGoal: "Capture a textbook image that the tutor can read",
   successCriteria: "Send an image with all four page corners and clear, legible text",
@@ -111,6 +112,38 @@ const fallbackResult: AnalysisResult = {
     { concept: "Readable source image", status: "review", evidence: "The page or its text could not be verified" },
   ],
 };
+
+const fallbackResultJa: AnalysisResult = {
+  pageSummary: "教科書のページを読み取れませんでした。",
+  learningGoal: "先生が読み取れる教科書画像を撮影する",
+  successCriteria: "ページの四隅と文字がはっきり見える画像を送信する",
+  highlights: [
+    {
+      id: "unreadable-page",
+      type: "callout",
+      importance: "low",
+      text: "ページを読み取れません",
+      reason: "画像解析を完了できませんでした",
+      explanation: "教科書ページ全体が画面に入っていることを確認し、もう一度解析してください。",
+      examTip: "文字が鮮明に読める距離から写真を撮り直しましょう。",
+      relatedKnowledge: "ページの四隅を含めると、ハイライトの位置も正確になります。",
+      commonMistake: "一部だけを大きく撮ると、説明に必要な前後関係が失われることがあります。",
+      checkQuestion: "四隅がすべて見え、文字を読めますか？",
+      checkAnswer: "四隅と文字が明瞭なら、解析の準備ができています。",
+      speech: "このページはまだ読み取れません。教科書ページ全体をはっきり写して、もう一度試してください。",
+      boundingBox: null,
+      sourceBlockId: null,
+    },
+  ],
+  knowledgeCheck: null,
+  understandingMap: [
+    { concept: "読み取れる元画像", status: "review", evidence: "ページまたは文字を確認できませんでした" },
+  ],
+};
+
+function fallbackResult(language: LessonLanguage) {
+  return language === "ja" ? fallbackResultJa : fallbackResultEn;
+}
 
 function send(ws: WebSocket, payload: unknown) {
   if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(payload));
@@ -163,10 +196,13 @@ const CODEX_DISABLED_FEATURES = [
   "hooks",
   "shell_snapshot",
 ] as const;
-const ANALYSIS_PROMPT = [
-  "Analyze the attached textbook page as a warm, concise English-speaking tutor.",
+function analysisPrompt(language: LessonLanguage) {
+  const outputLanguage = language === "ja" ? "natural Japanese" : "natural English";
+  const languageName = language === "ja" ? "Japanese" : "English";
+  return [
+  `Analyze the attached textbook page as a warm, concise ${languageName}-speaking tutor.`,
   "Return only JSON matching the provided schema; do not include markdown or commentary.",
-  "Use natural English for every user-facing string, even if the submitted textbook is written in another language.",
+  `Use ${outputLanguage} for every explanatory and user-facing string, even if the submitted textbook is written in another language. Keep highlight.text exactly as it visibly appears on the page; do not translate that source text.`,
   "Set learningGoal to one observable lesson objective and successCriteria to one concrete action the learner should be able to perform after the lesson.",
   "Select exactly three educationally distinct visible points when the page contains enough material.",
   "Base every statement on the submitted image only; never assume the page is about a particular subject when it is not visible.",
@@ -186,12 +222,13 @@ const ANALYSIS_PROMPT = [
   "Before returning JSON, re-check every boundingBox against the full image dimensions and reject or correct any box that falls in a blank margin or does not visibly contain highlight.text.",
   "If you cannot verify an exact text location, return boundingBox null. A missing box is preferable to an approximate or misleading box.",
   "Create one grounded three-choice knowledgeCheck that verifies the page's central idea. Prefer kind='misconception' or kind='application' when the page supports it; otherwise use kind='memory' or kind='understanding'.",
-  "If one option represents a plausible misconception, set misconceptionOptionIndex to that option, detectedMisconception to the misunderstanding in English, reteachStrategy to diagram, analogy, or short-explanation, reteachExplanation to a different way of teaching the same concept, and evidenceHighlightId to the highlight id that grounds the correction.",
+  `If one option represents a plausible misconception, set misconceptionOptionIndex to that option, detectedMisconception to the misunderstanding in ${languageName}, reteachStrategy to diagram, analogy, or short-explanation, reteachExplanation to a different way of teaching the same concept, and evidenceHighlightId to the highlight id that grounds the correction.`,
   "If the answer relies on uncertain OCR or a weak visual region, set confidence='low' and needsReview=true; otherwise use high or medium. The UI will show low confidence as confirmation needed.",
-  "Create understandingMap with 3 to 5 concept-level records using statuses mastered, review, or misconception. Use concise English evidence such as 'Checked with an application question', 'Needs a reason in the learner’s own words', or a predicted misconception from the knowledgeCheck.",
+  `Create understandingMap with 3 to 5 concept-level records using statuses mastered, review, or misconception. Write concise evidence in ${languageName}.`,
   "Set answerIndex to the zero-based correct option and explain the answer briefly.",
   "Use type underline, marker, or callout and importance high, medium, or low.",
 ].join(" ");
+}
 
 function codexCommand(): string {
   return process.env.CODEX_BIN?.trim() || (process.platform === "win32" ? "codex.cmd" : "codex");
@@ -330,7 +367,7 @@ function detectColoredBoxes(imagePath: string): Promise<string> {
   return tryPython(0);
 }
 
-function runCodexProcess(imagePath: string, outputPath: string, coloredBoxes: string): Promise<void> {
+function runCodexProcess(imagePath: string, outputPath: string, coloredBoxes: string, language: LessonLanguage): Promise<void> {
   const schemaPath = join(process.cwd(), "analysis-result.schema.json");
   const launch = codexLaunch();
   if (!existsSync(schemaPath)) return Promise.reject(new CodexAnalysisError("process-failed"));
@@ -344,8 +381,8 @@ function runCodexProcess(imagePath: string, outputPath: string, coloredBoxes: st
     delete childEnv.CODEX_API_KEY;
 
     const groundingPrompt = coloredBoxes
-      ? `${ANALYSIS_PROMPT} A local color detector found these possible cyan/blue printed rectangles in full-image normalized coordinates: ${coloredBoxes}. Visually identify which candidate actually contains each selected word. When a selected word is inside a candidate, copy that candidate's coordinates exactly as its boundingBox. Ignore candidates that are labels, decorations, or do not contain the selected text.`
-      : ANALYSIS_PROMPT;
+      ? `${analysisPrompt(language)} A local color detector found these possible cyan/blue printed rectangles in full-image normalized coordinates: ${coloredBoxes}. Visually identify which candidate actually contains each selected word. When a selected word is inside a candidate, copy that candidate's coordinates exactly as its boundingBox. Ignore candidates that are labels, decorations, or do not contain the selected text.`
+      : analysisPrompt(language);
     const child = spawn(launch.command, [
       ...launch.prefixArgs,
       "exec",
@@ -412,7 +449,7 @@ function runCodexProcess(imagePath: string, outputPath: string, coloredBoxes: st
 
 let analysisBusy = false;
 
-async function analyzeWithCodex(dataUrl: string): Promise<AnalysisResult> {
+async function analyzeWithCodex(dataUrl: string, language: LessonLanguage): Promise<AnalysisResult> {
   const image = imageDataUrl(dataUrl);
   if (!image) throw new CodexAnalysisError("invalid-image");
 
@@ -422,7 +459,7 @@ async function analyzeWithCodex(dataUrl: string): Promise<AnalysisResult> {
   try {
     await writeFile(imagePath, image.buffer);
     const coloredBoxes = await detectColoredBoxes(imagePath);
-    await runCodexProcess(imagePath, outputPath, coloredBoxes);
+    await runCodexProcess(imagePath, outputPath, coloredBoxes, language);
 
     const output = await readFile(outputPath, "utf8");
     const parsed = AnalysisResultSchema.safeParse(extractJson(output));
@@ -437,17 +474,17 @@ async function analyzeWithCodex(dataUrl: string): Promise<AnalysisResult> {
   }
 }
 
-async function runAnalysis(dataUrl: string): Promise<AnalysisRun> {
+async function runAnalysis(dataUrl: string, language: LessonLanguage = "en"): Promise<AnalysisRun> {
   if (analysisBusy) {
-    return { result: fallbackResult, source: "fallback", fallbackReason: "busy" };
+    return { result: fallbackResult(language), source: "fallback", fallbackReason: "busy" };
   }
 
   analysisBusy = true;
   try {
-    return { result: await analyzeWithCodex(dataUrl), source: "codex" };
+    return { result: await analyzeWithCodex(dataUrl, language), source: "codex" };
   } catch (error) {
     const reason = error instanceof CodexAnalysisError ? error.reason : "process-failed";
-    return { result: fallbackResult, source: "fallback", fallbackReason: reason };
+    return { result: fallbackResult(language), source: "fallback", fallbackReason: reason };
   } finally {
     analysisBusy = false;
   }
@@ -495,12 +532,14 @@ app.get("/api/network-info", (_req, res) => {
 
 app.post("/api/analyze", async (req, res) => {
   const dataUrl = z.string().max(MAX_IMAGE_DATA_URL_LENGTH).safeParse(req.body?.dataUrl);
+  const language = z.enum(["en", "ja"]).catch("en").parse(req.body?.language);
   if (!dataUrl.success) return res.status(400).json({ message: "Invalid image data" });
-  res.json(await runAnalysis(dataUrl.data));
+  res.json(await runAnalysis(dataUrl.data, language));
 });
 
 type Peer = { socket: WebSocket; role: "pc" | "mobile"; roomId: string };
 const rooms = new Map<string, Set<Peer>>();
+const roomLanguages = new Map<string, LessonLanguage>();
 const wss = new WebSocketServer({ noServer: true, maxPayload: 8_000_000 });
 
 function isImageDataUrl(value: unknown): value is string {
@@ -526,6 +565,7 @@ wss.on("connection", (socket) => {
         role?: string;
         dataUrl?: string;
         capturedAt?: number;
+        language?: string;
       };
 
       if (message.type === "join") {
@@ -544,6 +584,8 @@ wss.on("connection", (socket) => {
           peerPresent: [...rooms.get(roomId)!].some((item) => item.role !== role),
         });
         broadcast(roomId, { type: "peer", role, connected: true }, socket);
+      } else if (peer && message.type === "language" && (message.language === "en" || message.language === "ja")) {
+        roomLanguages.set(peer.roomId, message.language);
       } else if (peer && message.type === "frame" && isImageDataUrl(message.dataUrl)) {
         broadcast(peer.roomId, {
           type: "frame",
@@ -551,18 +593,24 @@ wss.on("connection", (socket) => {
           capturedAt: Number(message.capturedAt ?? Date.now()),
         }, socket);
       } else if (peer && message.type === "analyze" && isImageDataUrl(message.dataUrl)) {
-        broadcast(peer.roomId, { type: "analysis-status", status: "processing", message: "Analyzing page..." });
-        const analysis = await runAnalysis(message.dataUrl);
+        const language: LessonLanguage = message.language === "ja" || message.language === "en"
+          ? message.language
+          : roomLanguages.get(peer.roomId) ?? "en";
+        roomLanguages.set(peer.roomId, language);
+        broadcast(peer.roomId, { type: "analysis-status", status: "processing", message: "Analyzing page...", language });
+        const analysis = await runAnalysis(message.dataUrl, language);
         broadcast(peer.roomId, {
           type: "analysis",
           result: analysis.result,
           source: analysis.source,
           fallbackReason: analysis.fallbackReason,
+          language,
         });
         broadcast(peer.roomId, {
           type: "analysis-status",
           status: "complete",
           message: analysis.source === "codex" ? "Codex analysis complete" : fallbackMessage(analysis.fallbackReason),
+          language,
         });
       } else if (peer && (message.type === "frame" || message.type === "analyze")) {
         send(socket, { type: "error", message: "The image data could not be read. Choose a JPEG, PNG, or WebP file." });
@@ -577,7 +625,10 @@ wss.on("connection", (socket) => {
     const room = rooms.get(peer.roomId);
     room?.delete(peer);
     broadcast(peer.roomId, { type: "peer", role: peer.role, connected: false });
-    if (room?.size === 0) rooms.delete(peer.roomId);
+    if (room?.size === 0) {
+      rooms.delete(peer.roomId);
+      roomLanguages.delete(peer.roomId);
+    }
   });
 });
 
