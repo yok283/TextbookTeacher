@@ -14,15 +14,17 @@ import { AnalysisResultSchema, type AnalysisResult, type LessonLanguage, type Se
 
 export default function PcApp() {
   const roomId = useMemo(getRoomId, []);
+  const startsInDemo = useMemo(() => new URLSearchParams(window.location.search).get("demo") === "1", []);
   const [language, setLanguage] = useState<LessonLanguage>(() =>
     window.localStorage.getItem("textbook-teacher-language") === "en" ? "en" : "ja");
   const languageRef = useRef(language);
   const [imageUrl, setImageUrl] = useState("/sample-python-textbook.svg");
-  const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
+  const [analysis, setAnalysis] = useState<AnalysisResult | null>(() =>
+    startsInDemo ? (language === "ja" ? demoAnalysisJa : demoAnalysis) : null);
   const [source, setSource] = useState<"codex" | "fallback" | null>(null);
-  const [status, setStatus] = useState("Ready for the judge demo");
+  const [status, setStatus] = useState(() => startsInDemo ? copy[language].demoStatus : "Ready for the judge demo");
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isDemo, setIsDemo] = useState(false);
+  const [isDemo, setIsDemo] = useState(startsInDemo);
   const [isPaused, setIsPaused] = useState(false);
   const [showQuiz, setShowQuiz] = useState(false);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -145,19 +147,6 @@ export default function PcApp() {
     });
     return () => { cancelled = true; };
   }, [roomId]);
-
-  const runDemo = () => {
-    stopSpeech();
-    setIsDemo(true);
-    setImageUrl("/sample-python-textbook.svg");
-    setAnalysis(language === "ja" ? demoAnalysisJa : demoAnalysis);
-    setSource(null);
-    setStatus(labels.demoStatus);
-    setActiveIndex(0);
-    setIsPaused(false);
-    setShowQuiz(false);
-    setSelectedAnswer(null);
-  };
 
   const applyDirectAnalysis = async (dataUrl: string, requestedLanguage: LessonLanguage = language) => {
     try {
@@ -316,7 +305,6 @@ export default function PcApp() {
           <div className="pc-tool-group pc-lesson-tools">
             <input ref={uploadInputRef} type="file" accept="image/*" hidden onChange={handlePcImageUpload} />
             <button className="button button-secondary" onClick={() => uploadInputRef.current?.click()}>{labels.upload}</button>
-            <button className="button button-primary" onClick={runDemo}>{labels.demo}</button>
           </div>
         </nav>
       </header>

@@ -29,7 +29,7 @@ export default function Landing() {
           {lessonSignals.map((signal) => <span key={signal}>{signal}</span>)}
         </div>
         <div className="role-cards">
-          <a className="role-card role-card-pc" href={`/pc?room=${roomId}`}><span className="role-icon">01</span><strong>Launch Judge Demo</strong><small>Run the full lesson loop on desktop</small><b>Start</b></a>
+          <a className="role-card role-card-pc" href={`/pc?room=${encodeURIComponent(roomId)}&demo=1`}><span className="role-icon">01</span><strong>30秒デモ</strong><small>サンプル授業をすぐに開始</small><b>Start</b></a>
           <a className="role-card role-card-mobile" href={`/mobile?room=${roomId}`}><span className="role-icon">02</span><strong>Connect Phone</strong><small>Scan a real textbook into the room</small><b>Pair</b></a>
         </div>
         <div className="landing-note"><span /> Demo mode works without an API key. Live analysis uses ChatGPT auth.</div>

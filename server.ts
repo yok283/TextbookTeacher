@@ -266,12 +266,28 @@ function codexAuthMode(): CodexAuthMode {
 
 function codexLaunch(): CodexLaunch {
   const configured = process.env.CODEX_BIN?.trim();
+  const localScript = join(process.cwd(), "node_modules", "@openai", "codex", "bin", "codex.js");
   const localBin = join(
     process.cwd(),
     "node_modules",
     ".bin",
     process.platform === "win32" ? "codex.cmd" : "codex",
   );
+
+  // The package-manager shim in node_modules/.bin resolves `node` through
+  // PATH. Desktop launchers and bundled runtimes can execute this server with
+  // an absolute Node path without adding that directory to PATH, causing every
+  // real image analysis to fall back even though Codex itself is installed.
+  // Launch the package entrypoint with the exact Node executable already
+  // running this server, while still honoring an explicit CODEX_BIN override.
+  if (!configured && existsSync(localScript)) {
+    return {
+      command: process.execPath,
+      prefixArgs: [localScript],
+      display: `${process.execPath} ${localScript}`,
+    };
+  }
+
   const resolvedPath = configured
     ? (existsSync(configured) ? configured : findOnPath(configured))
     : (existsSync(localBin) ? localBin : findOnPath(process.platform === "win32" ? "codex.cmd" : "codex"));

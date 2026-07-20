@@ -187,10 +187,27 @@ function AnnotationInk({ type, box, width, height }: { type: Highlight["type"]; 
       </svg>
     );
   }
+
+  // A full rectangle can cross the adjacent line when vision coordinates are
+  // a few pixels taller than the printed glyphs. Draw only corner brackets,
+  // keeping the center of every edge clear so no annotation stroke runs
+  // through neighboring text.
+  const left = Math.max(2, x0 - 3);
+  const top = Math.max(2, y0 - 1);
+  const right = Math.min(width - 2, x0 + w + 3);
+  const bottom = Math.min(height - 2, y0 + h + 1);
+  const horizontalArm = Math.min(12, Math.max(6, (right - left) * 0.16));
+  const verticalArm = Math.min(8, Math.max(4, (bottom - top) * 0.42));
+  const radius = Math.min(5, horizontalArm * 0.45, verticalArm * 0.75);
+  const d = [
+    `M ${left} ${top + verticalArm} L ${left} ${top + radius} Q ${left} ${top} ${left + radius} ${top} L ${left + horizontalArm} ${top}`,
+    `M ${right - horizontalArm} ${top} L ${right - radius} ${top} Q ${right} ${top} ${right} ${top + radius} L ${right} ${top + verticalArm}`,
+    `M ${right} ${bottom - verticalArm} L ${right} ${bottom - radius} Q ${right} ${bottom} ${right - radius} ${bottom} L ${right - horizontalArm} ${bottom}`,
+    `M ${left + horizontalArm} ${bottom} L ${left + radius} ${bottom} Q ${left} ${bottom} ${left} ${bottom - radius} L ${left} ${bottom - verticalArm}`,
+  ].join(" ");
   return (
     <svg className="annotation-ink" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
-      <rect className="ink-callout-fill" x={x0 - 4} y={y0 - 4} width={w + 8} height={h + 8} rx={7} />
-      <rect className="ink-callout" x={x0 - 4} y={y0 - 4} width={w + 8} height={h + 8} rx={7} pathLength={1} fill="none" />
+      <path className="ink-callout" d={d} pathLength={1} fill="none" />
     </svg>
   );
 }
