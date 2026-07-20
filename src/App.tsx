@@ -512,7 +512,7 @@ function MobileQrCode({ value }: { value: string }) {
 function PcApp() {
   const roomId = useMemo(getRoomId, []);
   const [language, setLanguage] = useState<LessonLanguage>(() =>
-    window.localStorage.getItem("textbook-teacher-language") === "ja" ? "ja" : "en");
+    window.localStorage.getItem("textbook-teacher-language") === "en" ? "en" : "ja");
   const languageRef = useRef(language);
   const [imageUrl, setImageUrl] = useState("/sample-python-textbook.svg");
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);

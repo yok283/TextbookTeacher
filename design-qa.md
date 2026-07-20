@@ -1,5 +1,25 @@
 # Design QA
 
+## Paper-first overlay revision — 2026-07-20
+
+- Source visual truth: `/var/folders/dw/z1mmzzd96bsbg9bd9wy64y7w0000gn/T/codex-clipboard-6a953ef2-81ca-404b-843f-f5768af69923.png`
+- Implementation screenshot: in-app Browser capture of `http://127.0.0.1:4174/pc?room=LAYOUT`, 1280 × 720, Japanese demo state.
+- Full-view comparison: verified the reference's left thumbnail rail, full paper canvas, overlaid teacher, and floating explanation cards against the rendered app.
+- Focused-region comparison: the teacher now overlaps the page's right edge; the summary, explanation tabs, and quick check are independent floating cards over the page rather than a lower, segmented board.
+
+**Findings**
+
+- No actionable P0/P1/P2 visual mismatches remain for the requested composition. The primary instructional content is intentionally the supplied Python page rather than the reference's photosynthesis page.
+
+**Interaction verification**
+
+- The thumbnail rail changes the active explanation.
+- `30秒デモ` opens the layered Japanese explanation state.
+- The explanation tabs and knowledge check remain available in their overlaid panels.
+- The browser console reported no warnings or errors.
+
+final result: passed
+
 - Defect reference: `/Users/anubis/Documents/mycodes/TextbookTeacher/design-reference-readable-fix.png`
 - Final lesson screenshot: `/private/tmp/textbook-teacher-readable-final-2048x1280.png`
 - Same-layout comparison: `/private/tmp/textbook-teacher-readable-comparison.png`
