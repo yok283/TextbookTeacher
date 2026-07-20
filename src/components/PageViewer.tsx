@@ -1,7 +1,21 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Highlight } from "../types";
 
-type Props = { imageUrl: string; highlights: Highlight[]; activeId?: string; onLoaded?: () => void };
+export type PageGeometry = {
+  /** Fitted image rectangle in pixels, relative to the page stage. */
+  fittedRect: { left: number; top: number; width: number; height: number };
+  /** Active highlight box in pixels, relative to the page stage (cyan-snap applied). */
+  activeBox: { x: number; y: number; width: number; height: number } | null;
+};
+
+type Props = {
+  imageUrl: string;
+  highlights: Highlight[];
+  activeId?: string;
+  zoomLabel?: string;
+  onLoaded?: () => void;
+  onGeometry?: (geometry: PageGeometry | null) => void;
+};
 type DisplayBox = { x: number; y: number; width: number; height: number };
 type FocusCrop = DisplayBox;
 
@@ -142,16 +156,55 @@ function focusCropFor(box: DisplayBox, natural: { width: number; height: number 
   };
 }
 
-export default function PageViewer({ imageUrl, highlights, activeId, onLoaded }: Props) {
+/**
+ * Hand-drawn style ink for the active highlight, rendered in the fitted
+ * image's pixel space so stroke widths stay uniform. Keyed by highlight id
+ * upstream so the draw-on animation restarts on every step change.
+ */
+function AnnotationInk({ type, box, width, height }: { type: Highlight["type"]; box: DisplayBox; width: number; height: number }) {
+  const x0 = box.x * width;
+  const y0 = box.y * height;
+  const w = box.width * width;
+  const h = box.height * height;
+
+  if (type === "underline") {
+    const yB = Math.min(height - 3, y0 + h + 2);
+    const d = `M ${x0} ${yB} C ${x0 + w * 0.22} ${yB + 2.2}, ${x0 + w * 0.38} ${yB - 1.8}, ${x0 + w * 0.55} ${yB + 0.6} S ${x0 + w * 0.85} ${yB + 1.8}, ${x0 + w} ${yB - 0.8}`;
+    return (
+      <svg className="annotation-ink" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+        <path className="ink-underline" d={d} pathLength={1} fill="none" />
+      </svg>
+    );
+  }
+  if (type === "marker") {
+    return (
+      <svg className="annotation-ink" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+        <rect
+          className="ink-marker"
+          x={x0 - 3} y={y0 - 2} width={w + 6} height={h + 4} rx={4}
+          style={{ transformOrigin: `${x0}px ${y0 + h / 2}px` }}
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg className="annotation-ink" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+      <rect className="ink-callout-fill" x={x0 - 4} y={y0 - 4} width={w + 8} height={h + 8} rx={7} />
+      <rect className="ink-callout" x={x0 - 4} y={y0 - 4} width={w + 8} height={h + 8} rx={7} pathLength={1} fill="none" />
+    </svg>
+  );
+}
+
+export default function PageViewer({ imageUrl, highlights, activeId, zoomLabel = "ZOOMED PASSAGE", onLoaded, onGeometry }: Props) {
   const stageRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const [natural, setNatural] = useState({ width: 4, height: 3 });
   const [stage, setStage] = useState({ width: 1, height: 1 });
   const [printedBoxes, setPrintedBoxes] = useState<DisplayBox[]>([]);
-  const [showFocus, setShowFocus] = useState(true);
+  const [zoomOpen, setZoomOpen] = useState(false);
   const [focusImageUrl, setFocusImageUrl] = useState("");
   useEffect(() => setPrintedBoxes([]), [imageUrl]);
-  useEffect(() => setShowFocus(true), [activeId]);
+  useEffect(() => setZoomOpen(false), [activeId, imageUrl]);
   useEffect(() => {
     const element = stageRef.current;
     if (!element) return;
@@ -163,13 +216,31 @@ export default function PageViewer({ imageUrl, highlights, activeId, onLoaded }:
   }, []);
   const scale = Math.min(stage.width / natural.width, stage.height / natural.height);
   const fitted = { width: natural.width * scale, height: natural.height * scale };
-  const left = stage.width ? ((stage.width - fitted.width) / stage.width) * 100 : 0;
-  const top = stage.height ? ((stage.height - fitted.height) / stage.height) * 100 : 0;
-  const width = stage.width ? (fitted.width / stage.width) * 100 : 100;
-  const height = stage.height ? (fitted.height / stage.height) * 100 : 100;
+  const leftPx = (stage.width - fitted.width) / 2;
+  const topPx = (stage.height - fitted.height) / 2;
   const activeHighlight = highlights.find((highlight) => highlight.id === activeId);
-  const activeBox = activeHighlight ? displayBoxFor(activeHighlight, printedBoxes) : null;
-  const focusCrop = activeBox ? focusCropFor(activeBox, natural) : null;
+  const activeBox = useMemo(
+    () => (activeHighlight ? displayBoxFor(activeHighlight, printedBoxes) : null),
+    [activeHighlight, printedBoxes],
+  );
+
+  useEffect(() => {
+    if (!onGeometry) return;
+    if (stage.width <= 1 || fitted.width <= 0) { onGeometry(null); return; }
+    onGeometry({
+      fittedRect: { left: leftPx, top: topPx, width: fitted.width, height: fitted.height },
+      activeBox: activeBox
+        ? {
+          x: leftPx + activeBox.x * fitted.width,
+          y: topPx + activeBox.y * fitted.height,
+          width: activeBox.width * fitted.width,
+          height: activeBox.height * fitted.height,
+        }
+        : null,
+    });
+  }, [onGeometry, stage.width, stage.height, fitted.width, fitted.height, leftPx, topPx, activeBox?.x, activeBox?.y, activeBox?.width, activeBox?.height]);
+
+  const focusCrop = zoomOpen && activeBox ? focusCropFor(activeBox, natural) : null;
   const focusOnLeft = activeBox ? activeBox.x + activeBox.width / 2 > 0.55 : false;
   const focusOnBottom = activeBox ? activeBox.y + activeBox.height / 2 < 0.34 : false;
   useEffect(() => {
@@ -205,6 +276,12 @@ export default function PageViewer({ imageUrl, highlights, activeId, onLoaded }:
     natural.width,
     natural.height,
   ]);
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setZoomOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [zoomOpen]);
   return (
     <div className="page-stage" ref={stageRef}>
       <div className="page-grid" />
@@ -214,7 +291,15 @@ export default function PageViewer({ imageUrl, highlights, activeId, onLoaded }:
         setPrintedBoxes(detectPrintedCyanBoxes(image));
         onLoaded?.();
       }} />
-      <div className="annotation-layer" style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }}>
+      <div
+        className="annotation-layer"
+        style={{ left: `${leftPx}px`, top: `${topPx}px`, width: `${fitted.width}px`, height: `${fitted.height}px` }}
+      >
+        {activeHighlight && activeBox && (
+          <div key={activeHighlight.id} className="annotation-ink-wrap">
+            <AnnotationInk type={activeHighlight.type} box={activeBox} width={fitted.width} height={fitted.height} />
+          </div>
+        )}
         {highlights.map((highlight, index) => {
           const box = displayBoxFor(highlight, printedBoxes);
           if (!box) return null;
@@ -225,53 +310,40 @@ export default function PageViewer({ imageUrl, highlights, activeId, onLoaded }:
               data-highlight-id={highlight.id}
               className={`highlight highlight-${highlight.type} ${isActive ? "highlight-active" : "highlight-inactive"}`}
               style={{ left: `${box.x * 100}%`, top: `${box.y * 100}%`, width: `${box.width * 100}%`, height: `${box.height * 100}%` }}
+              onClick={isActive ? () => setZoomOpen((open) => !open) : undefined}
+              role={isActive ? "button" : undefined}
+              title={isActive ? zoomLabel : undefined}
             >
               {isActive && <span className="highlight-number">{index + 1}</span>}
-              {highlight.type === "callout" && isActive && <span className="callout-label">KEY</span>}
             </div>
           );
         })}
       </div>
-      {activeHighlight && activeBox && focusCrop && (
-        showFocus ? (
-          <div
-            className="focus-lens"
-            style={{
-              left: focusOnLeft ? "12px" : undefined,
-              right: focusOnLeft ? undefined : "12px",
-              top: focusOnBottom ? undefined : "12px",
-              bottom: focusOnBottom ? "12px" : undefined,
-            }}
-          >
-            <div className="focus-lens-head">
-              <span>ZOOMED PASSAGE</span>
-              <button onClick={() => setShowFocus(false)} aria-label="Close zoomed passage">×</button>
-            </div>
-            <div className="focus-crop">
-              {focusImageUrl && <img
-                src={focusImageUrl}
-                alt=""
-                aria-hidden="true"
-                draggable={false}
-              />}
-              <i style={{
-                left: `${(activeBox.x - focusCrop.x) / focusCrop.width * 100}%`,
-                top: `${(activeBox.y - focusCrop.y) / focusCrop.height * 100}%`,
-                width: `${activeBox.width / focusCrop.width * 100}%`,
-                height: `${activeBox.height / focusCrop.height * 100}%`,
-              }} />
-            </div>
-            <strong>{activeHighlight.text}</strong>
+      {zoomOpen && activeHighlight && activeBox && focusCrop && (
+        <div
+          className="zoom-pop"
+          style={{
+            left: focusOnLeft ? "14px" : undefined,
+            right: focusOnLeft ? undefined : "14px",
+            top: focusOnBottom ? undefined : "14px",
+            bottom: focusOnBottom ? "14px" : undefined,
+          }}
+        >
+          <div className="zoom-pop-head">
+            <span>{zoomLabel}</span>
+            <button onClick={() => setZoomOpen(false)} aria-label="Close zoomed passage">×</button>
           </div>
-        ) : (
-          <button
-            className="focus-lens-toggle"
-            onClick={() => setShowFocus(true)}
-            style={{ left: focusOnLeft ? "12px" : undefined, right: focusOnLeft ? undefined : "12px" }}
-          >
-            ⊕ Zoom passage
-          </button>
-        )
+          <div className="zoom-pop-crop">
+            {focusImageUrl && <img src={focusImageUrl} alt="" aria-hidden="true" draggable={false} />}
+            <i style={{
+              left: `${(activeBox.x - focusCrop.x) / focusCrop.width * 100}%`,
+              top: `${(activeBox.y - focusCrop.y) / focusCrop.height * 100}%`,
+              width: `${activeBox.width / focusCrop.width * 100}%`,
+              height: `${activeBox.height / focusCrop.height * 100}%`,
+            }} />
+          </div>
+          <strong>{activeHighlight.text}</strong>
+        </div>
       )}
       {highlights.length === 0 && <div className="scan-hint"><span>✦</span> Show a textbook page to find the key passages</div>}
     </div>

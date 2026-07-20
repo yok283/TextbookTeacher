@@ -1,57 +1,33 @@
-import { useEffect, useState } from "react";
+export type Point = { x: number; y: number };
 
-type Props = { targetId?: string; active: boolean };
-type Point = { x: number; y: number };
-type GuidePoints = { from: Point; controlA: Point; controlB: Point; to: Point };
+type Props = {
+  /** Start of the line (teacher's hand) in stage-local pixels. */
+  from: Point;
+  /** End of the line (edge of the active highlight) in stage-local pixels. */
+  to: Point;
+  /** Re-keys the draw-on animation whenever the target changes. */
+  targetKey: string;
+};
 
-export default function GuideLine({ targetId, active }: Props) {
-  const [points, setPoints] = useState<GuidePoints | null>(null);
-  useEffect(() => {
-    const update = () => {
-      const workspace = document.querySelector(".workspace")?.getBoundingClientRect();
-      const hand = document.querySelector("[data-teacher-hand]")?.getBoundingClientRect();
-      const targetElement = targetId
-        ? [...document.querySelectorAll<HTMLElement>("[data-highlight-id]")].find((element) => element.dataset.highlightId === targetId)
-        : null;
-      const target = targetElement?.getBoundingClientRect();
-      if (!workspace || !hand || !target) return setPoints(null);
-
-      const from = {
-        x: hand.left + hand.width / 2 - workspace.left,
-        y: hand.top + hand.height / 2 - workspace.top,
-      };
-      const to = {
-        x: target.right - workspace.left,
-        y: target.top + target.height / 2 - workspace.top,
-      };
-      const direction = to.x < from.x ? -1 : 1;
-      const distance = Math.abs(to.x - from.x);
-      const exitBend = Math.min(130, Math.max(44, distance * 0.22));
-      const arrivalBend = Math.min(190, Math.max(64, distance * 0.3));
-
-      setPoints({
-        from,
-        controlA: { x: from.x + direction * exitBend, y: from.y },
-        controlB: { x: to.x - direction * arrivalBend, y: to.y },
-        to,
-      });
-    };
-    update();
-    const timer = window.setInterval(update, 180);
-    window.addEventListener("resize", update);
-    return () => { window.clearInterval(timer); window.removeEventListener("resize", update); };
-  }, [targetId, active]);
-  if (!active || !points) return null;
+/**
+ * Presentational pointer line inside the board stage. All coordinates arrive
+ * as props measured in one shared coordinate space, so this component holds
+ * no DOM queries, timers, or state.
+ */
+export default function GuideLine({ from, to, targetKey }: Props) {
+  // A gentle sag makes the line read as a gesture instead of a laser.
+  const midX = (from.x + to.x) / 2;
+  const midY = (from.y + to.y) / 2 + Math.min(46, Math.abs(from.x - to.x) * 0.07);
   return (
     <svg className="guide-line" aria-hidden="true">
       <path
+        key={targetKey}
         className="guide-path"
-        d={`M ${points.from.x} ${points.from.y} L ${points.to.x} ${points.to.y}`}
+        d={`M ${from.x} ${from.y} Q ${midX} ${midY} ${to.x} ${to.y}`}
+        pathLength={1}
         fill="none"
-        stroke="#ff6b55"
-        strokeWidth="2.25"
-        strokeLinecap="round"
       />
+      <circle key={`dot-${targetKey}`} className="guide-dot" cx={to.x} cy={to.y} r={4.5} />
     </svg>
   );
 }
