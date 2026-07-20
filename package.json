@@ -15,6 +15,7 @@
   "scripts": {
     "dev": "concurrently -k \"vite --host 0.0.0.0\" \"tsx server.ts\"",
     "build": "tsc -b && vite build",
+    "build:sites": "tsc -b && vite build --outDir dist/client --emptyOutDir && node scripts/build-sites.mjs",
     "start": "tsx server.ts",
     "check": "tsc -b --pretty false",
     "verify": "npm run check && npm run build"
