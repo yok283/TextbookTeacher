@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the 2:48 Textbook Teacher Builders Week product film."""
+"""Render the 2:58 Textbook Teacher Builders Week product film."""
 
 from __future__ import annotations
 
@@ -23,10 +23,10 @@ AUDIO = ROOT / "audio"
 FPS = 24
 W, H = 1280, 720
 OUT_W, OUT_H = 1920, 1080
-DURATION = 168
+DURATION = 178
 OUT = ROOT / "textbook-teacher-builders-week.mp4"
 VOICE = "Samantha"
-VOICE_RATE = "176"
+VOICE_RATE = "190"
 
 FONT_REG = "/System/Library/Fonts/Supplemental/Arial.ttf"
 FONT_BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
@@ -45,10 +45,10 @@ SEGMENTS = [
     (88, 101, "The running app advances through each teaching point automatically, while the page, highlight, teacher, and explanation stay synchronized.", "実際に動くアプリが各ポイントを自動進行し、ページ、ハイライト、先生、解説を同期させます。"),
     (101, 114, "This is the product itself in motion: no simulated chat, and no detached summary—just the learner, the page, and focused guidance.", "これは実際に動作する製品です。模擬チャットや切り離された要約ではなく、学習者とページ、的確な指導があります。"),
     (114, 127, "Then an automatically generated quiz checks understanding immediately. Choose an answer, see the evidence, and correct a misconception while it is still fresh.", "続いて自動生成クイズで、理解をすぐ確認。回答し、根拠を見て、誤解が新しいうちに修正できます。"),
-    (127, 140, "The same loop works across science, languages, mathematics, and more: find where to look, understand why it matters, and prove it stuck.", "科学、語学、数学など、教材を問わず同じ学習ループが機能します。見つける、わかる、確かめる。"),
-    (140, 152, "And access is deliberately simple. Students who already have ChatGPT access to Codex can begin with the subscription they already use.", "アクセスもシンプルです。すでにChatGPTでCodexを利用できる学生なら、今の契約ですぐ始められます。"),
-    (152, 161, "No separate API key. No new usage bill. Just a page, a question, and a teacher ready to help.", "別のAPIキーも、新たな従量課金も不要。必要なのは、1ページと質問、そして寄り添う先生だけです。"),
-    (161, 168, "Textbook Teacher. A teacher for every textbook—and a better next step for every learner.", "Textbook Teacher。すべての教科書に先生を。すべての学びに、次の一歩を。"),
+    (127, 141, "The one part we placed by hand was the visual ground truth: the exact positions for guide lines and boxes around source text. That gave us a standard to judge against.", "人が手作業で担ったのは、視覚的な正解データです。ガイド線と、元テキストを囲む枠の正確な位置を決め、評価基準にしました。"),
+    (141, 155, "Everything else came through Codex and GPT-5.6 Sol: strategy, React UI, phone pairing, structured analysis, teacher animation, quiz logic, artwork, and this video pipeline.", "それ以外はすべてCodexとGPT-5.6 Solで制作。製品戦略、React UI、スマホ連携、構造化解析、先生のアニメーション、クイズ、画像、動画生成まで含みます。"),
+    (155, 166, "Codex did more than write code. It ran the real app, inspected browser screenshots, and fixed wrong routes, oversized boxes, crossing guide lines, and inaccurate zoom crops.", "Codexはコードを書くだけでなく、実アプリを動かして画面を検証し、誤った遷移、大きすぎる枠、交差するガイド線、不正確な拡大表示を修正しました。"),
+    (166, 178, "GPT-5.6 Sol turns each page into a grounded lesson. Students with ChatGPT and Codex can use their existing subscription—no separate API key or new usage bill. A teacher for every textbook.", "GPT-5.6 Solが各ページを授業へ変換。ChatGPTとCodexを使える学生なら、今のサブスクリプションだけで開始でき、別APIキーも追加従量課金も不要です。すべての教科書に先生を。"),
 ]
 
 
@@ -141,6 +141,9 @@ def subtitle(frame, t):
     rounded(draw, (55, 582, 1225, 706), 18, (5, 9, 18, 224), (255, 255, 255, 28), 1)
     ef, jf = font(24, bold=True), font(19, jp=True)
     en_lines = wrap(draw, en, ef, 1090)
+    if len(en_lines) > 2:
+        ef = font(21, bold=True)
+        en_lines = wrap(draw, en, ef, 1090)
     en_y = 596 if len(en_lines) == 1 else 588
     for i, line in enumerate(en_lines[:2]):
         bb = draw.textbbox((0, 0), line, font=ef)
@@ -163,6 +166,8 @@ SOLAR = Image.open(ASSETS / "solar-images.png").convert("RGBA")
 TEACHER = Image.open(ASSETS / "hikari-pointing.png").convert("RGBA")
 THINKING = Image.open(ASSETS / "hikari-thinking.png").convert("RGBA")
 PRODUCT = Image.open(ASSETS / "product-ui.png").convert("RGBA")
+LANDING_CURRENT = Image.open(ASSETS / "landing-current.png").convert("RGBA")
+PYTHON_PAGE = Image.open(ASSETS / "python-decisions-imagegen2.png").convert("RGBA")
 ACTUAL_CAPTURE = sorted((ROOT / "actual-capture").glob("frame-*.png"))
 ACTUAL_FEEDBACK = sorted((ROOT / "actual-feedback").glob("frame-*.png"))
 ACTUAL_UPLOAD = sorted((ROOT / "actual-upload-python").glob("frame-*.png"))
@@ -182,18 +187,21 @@ def actual_pick(paths, progress):
 
 def scene_actual_app(t):
     if t < 36:
-        source = actual_pick(ACTUAL_CAPTURE[:12], (t - 24) / 12)
+        source = Image.new("RGBA", (W, H), (7, 18, 33, 255))
+        paste_cover(source, LANDING_CURRENT, (0, 0, W, H), zoom=1.0 + .015 * ((t - 24) / 12), cx=.5, cy=.42)
     elif t < 48:
         source = actual_pick(ACTUAL_UPLOAD, (t - 36) / 12)
     elif t < 114:
         source = actual_pick(ACTUAL_CAPTURE[12:], (t - 48) / 66)
     else:
         source = actual_pick(ACTUAL_FEEDBACK, (t - 114) / 13)
-    frame = source.copy()
+    frame = Image.new("RGBA", (W, H), (6, 14, 27, 255))
     draw = ImageDraw.Draw(frame, "RGBA")
-    rounded(draw, (28, 82, 290, 118), 12, (7, 18, 32, 215), (255, 255, 255, 35))
-    draw.ellipse((45, 95, 53, 103), fill=(77, 213, 174))
-    draw.text((65, 91), "ACTUAL PRODUCT  •  LIVE CAPTURE", font=font(11, bold=True), fill="white")
+    rounded(draw, (52, 18, 1228, 562), 24, (16, 28, 46, 255), (255, 255, 255, 35), 2)
+    paste_contain(frame, source, (70, 42, 1210, 548))
+    rounded(draw, (465, 24, 815, 57), 11, (7, 18, 32, 235), (255, 255, 255, 38))
+    draw.ellipse((486, 37, 494, 45), fill=(77, 213, 174))
+    draw.text((508, 33), "ACTUAL PRODUCT  •  LIVE CAPTURE", font=font(11, bold=True), fill="white")
     return frame
 
 
@@ -292,7 +300,7 @@ def scene_upload(t):
 
 
 def scene_codex(t):
-    local=t-48
+    local=max(0,t-166)
     frame=Image.new("RGBA",(W,H),(8,14,27,255)); d=ImageDraw.Draw(frame,"RGBA")
     chrome(d)
     d.text((72,86),"Grounded by design.",font=font(46,bold=True),fill="white")
@@ -307,8 +315,79 @@ def scene_codex(t):
         if i<3:
             xp=x+228; d.line((xp,y+66,x+286,y+66),fill=(240,105,81,int(220*p)),width=3)
             d.polygon([(x+286,y+66),(x+276,y+59),(x+276,y+73)],fill=(240,105,81,int(220*p)))
-    rounded(d,(308,460,972,520),18,(56,205,174,22),(83,218,191,70))
-    d.text((348,479),"Every claim stays connected to visible evidence.",font=font(21,bold=True),fill=(191,244,232))
+    rounded(d,(250,460,1030,520),18,(56,205,174,22),(83,218,191,70))
+    d.text((309,480),"EXISTING CHATGPT + CODEX ACCESS  •  NO SEPARATE API KEY",font=font(17,bold=True),fill=(191,244,232))
+    return frame
+
+
+def scene_human_ground_truth(t):
+    local=t-127
+    frame=Image.new("RGBA",(W,H),(7,15,28,255)); d=ImageDraw.Draw(frame,"RGBA")
+    chrome(d)
+    d.text((66,72),"A precise human boundary.",font=font(43,bold=True),fill="white")
+    d.text((68,130),"We supplied the visual ground truth—not the product implementation.",font=font(20),fill=(164,181,204))
+    rounded(d,(66,186,650,554),24,(245,244,239,255),(255,255,255,25),2)
+    paste_contain(frame,PYTHON_PAGE,(88,205,628,535))
+    p=phase(local,1,4)
+    # Reference box and guide line are the intentionally human-set ground truth.
+    x0,y0,x1,y1=174,316,497,359
+    rounded(d,(x0,y0,x0+(x1-x0)*p,y1),8,(255,216,76,65),(244,101,77,235),3)
+    d.line((x1,338,708,293),fill=(244,101,77,int(230*p)),width=3)
+    d.ellipse((x1-5,333,x1+5,343),fill=(244,101,77,int(255*p)))
+    rounded(d,(697,190,1195,554),24,(17,30,50,255),(88,226,199,55),2)
+    d.text((733,226),"HUMAN INPUT",font=font(13,bold=True),fill=(113,224,195))
+    d.text((733,263),"Reference positions only",font=font(25,bold=True),fill="white")
+    rows=[("01","Guide-line endpoint"),("02","Source-text box"),("03","Instructional correctness")]
+    for i,(num,label) in enumerate(rows):
+        y=323+i*59
+        rounded(d,(733,y,771,y+38),11,(45,119,103,255))
+        d.text((743,y+10),num,font=font(11,bold=True),fill="white")
+        d.text((792,y+8),label,font=font(17,bold=True),fill=(211,222,236))
+    d.text((733,503),"Everything else → Codex + GPT-5.6 Sol",font=font(16,bold=True),fill=(255,126,95))
+    return frame
+
+
+def scene_build_story(t):
+    local=t-141
+    frame=Image.new("RGBA",(W,H),(247,247,243,255)); d=ImageDraw.Draw(frame,"RGBA")
+    chrome(d)
+    d.text((67,69),"Built end-to-end with Codex + GPT-5.6 Sol",font=font(39,bold=True),fill=(16,30,50))
+    d.text((69,123),"One continuous product loop—from decisions to a verified submission.",font=font(20),fill=(91,101,115))
+    steps=[("01","DECIDE"),("02","IMPLEMENT"),("03","RUN"),("04","SEE"),("05","FIX")]
+    for i,(num,label) in enumerate(steps):
+        x=70+i*236; p=phase(local,i*.45,1.6+i*.45)
+        rounded(d,(x,190,x+196,292),20,(255,255,255,int(255*p)),(35,55,75,int(30*p)),2)
+        d.text((x+18,210),num,font=font(12,bold=True),fill=(239,101,78,int(255*p)))
+        d.text((x+18,245),label,font=font(17,bold=True),fill=(20,36,58,int(255*p)))
+        if i<4:
+            d.line((x+201,241,x+226,241),fill=(44,123,106,int(220*p)),width=3)
+            d.polygon([(x+226,241),(x+218,235),(x+218,247)],fill=(44,123,106,int(220*p)))
+    chips=["PRODUCT STRATEGY","REACT UI","PHONE PAIRING","WEBSOCKETS","JSON SCHEMA","ZOD VALIDATION","TEACHER MOTION","QUIZ LOGIC","IMAGE GEN","VIDEO PIPELINE"]
+    for i,label in enumerate(chips):
+        row=i//5; col=i%5; x=70+col*236; y=348+row*72; p=phase(local,2.2+i*.18,3.6+i*.18)
+        rounded(d,(x,y,x+196,y+48),14,(18,39,61,int(255*p)))
+        bb=d.textbbox((0,0),label,font=font(12,bold=True)); d.text((x+98-(bb[2]-bb[0])/2,y+17),label,font=font(12,bold=True),fill=(223,235,245,int(255*p)))
+    return frame
+
+
+def scene_browser_qa(t):
+    local=t-155
+    frame=Image.new("RGBA",(W,H),(8,16,29,255)); d=ImageDraw.Draw(frame,"RGBA")
+    chrome(d)
+    d.text((67,69),"Codex could see the product—not just the code.",font=font(40,bold=True),fill="white")
+    d.text((69,124),"Real browser screenshots closed the loop between implementation and experience.",font=font(20),fill=(163,181,204))
+    issues=[("WRONG ROUTE","Correct lesson entry"),("OVERSIZED BOX","Tight source grounding"),("CROSSING LINE","Readable teacher gesture"),("INACCURATE CROP","Verified focus lens")]
+    for i,(before,after) in enumerate(issues):
+        y=190+i*84; p=phase(local,i*.55,1.8+i*.55)
+        rounded(d,(73,y,500,y+60),16,(42,25,33,int(245*p)),(244,104,85,int(80*p)),2)
+        d.text((96,y+20),before,font=font(15,bold=True),fill=(255,158,139,int(255*p)))
+        d.line((520,y+30,604,y+30),fill=(112,136,158,int(220*p)),width=3)
+        d.polygon([(604,y+30),(594,y+23),(594,y+37)],fill=(112,136,158,int(220*p)))
+        rounded(d,(625,y,1197,y+60),16,(21,58,52,int(245*p)),(83,218,191,int(80*p)),2)
+        d.text((650,y+19),after,font=font(17,bold=True),fill=(178,242,225,int(255*p)))
+        d.text((1107,y+17),"FIXED",font=font(12,bold=True),fill=(102,225,195,int(255*p)))
+    rounded(d,(371,535,909,565),12,(255,255,255,18))
+    d.text((432,543),"RUN  →  SCREENSHOT  →  INSPECT  →  REPAIR",font=font(13,bold=True),fill=(191,208,225))
     return frame
 
 
@@ -449,7 +528,7 @@ def scene_access(t):
 
 
 def scene_end(t):
-    local=t-161
+    local=t-173
     frame=Image.new("RGBA",(W,H),(5,12,24,255)); d=ImageDraw.Draw(frame,"RGBA")
     # warm orbit glow
     glow=Image.new("RGBA",(W,H),(0,0,0,0)); gd=ImageDraw.Draw(glow,"RGBA")
@@ -462,15 +541,18 @@ def scene_end(t):
     center_text(d,"すべての教科書に先生を。",309,font(30,jp=True),(185,207,221))
     rounded(d,(447,390,833,450),18,(49,128,109,255))
     center_text(d,"FIND  •  UNDERSTAND  •  VERIFY",408,font(17,bold=True),"white")
-    d.text((505,510),"Built for OpenAI Builders Week",font=font(16),fill=(139,156,178))
+    center_text(d,"Use your existing ChatGPT + Codex access.",492,font(17,bold=True),(179,199,214))
+    center_text(d,"Built for OpenAI Builders Week",526,font(14),(125,145,166))
     return frame
 
 
 def render_frame(t):
     if t < 24: frame=scene_problem(t)
     elif t < 127: frame=scene_actual_app(t)
-    elif t < 140: frame=scene_montage(t)
-    elif t < 161: frame=scene_access(t)
+    elif t < 141: frame=scene_human_ground_truth(t)
+    elif t < 155: frame=scene_build_story(t)
+    elif t < 166: frame=scene_browser_qa(t)
+    elif t < 173: frame=scene_codex(t)
     else: frame=scene_end(t)
     subtitle(frame,t)
     return frame.convert("RGB")
@@ -492,7 +574,7 @@ def build_audio():
     AUDIO.mkdir(exist_ok=True)
     clips=[]
     for i,seg in enumerate(SEGMENTS):
-        clip=AUDIO/f"voice-{i:02}.aiff"; clips.append(clip)
+        clip=AUDIO/f"voice-v5-{i:02}.aiff"; clips.append(clip)
         if not clip.exists() or clip.stat().st_size <= 4096:
             subprocess.run(["say","-v",VOICE,"-r",VOICE_RATE,"-o",str(clip),seg[2]],check=True)
     # A restrained, original ambient pad gives the launch film continuity.
@@ -516,7 +598,7 @@ def build_video(clips,pad):
     swift_env["SWIFT_MODULECACHE_PATH"]="/tmp/textbook-teacher-swift-cache"
     subprocess.run(["swiftc","-O",str(ROOT/"encode_bgra.swift"),"-o",str(encoder)],check=True,env=swift_env)
     subprocess.run(["swiftc","-O",str(ROOT/"mux_audio.swift"),"-o",str(muxer)],check=True,env=swift_env)
-    silent=ROOT/"silent-1080p.mp4"
+    silent=ROOT/"silent-1080p-v5.mp4"
     cmd=[str(encoder),str(silent),str(OUT_W),str(OUT_H),str(FPS)]
     if not silent.exists() or silent.stat().st_size < 1_000_000:
         proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)

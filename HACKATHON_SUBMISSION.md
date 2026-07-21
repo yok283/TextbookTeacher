@@ -10,7 +10,9 @@ This file contains submission-ready copy and the remaining external actions. Rep
 - **Repository:** https://github.com/yok283/TextbookTeacher
 - **Platform:** Local web app; computer teaching desk plus optional phone camera
 - **Primary Codex Session ID:** `019f78cd-ebd9-7161-bbb8-c4700dc17589`
-- **Demo video:** `TODO: paste the public YouTube URL`
+- **Demo video:** https://youtu.be/Jh9CarUM-vI
+- **Devpost submission:** https://devpost.com/software/textbook-teacher
+- **Submission ID:** `1093654` (`Submitted` on 2026-07-21 18:07:23 EDT)
 
 ## Devpost description
 
@@ -62,62 +64,68 @@ npm run start
 
 Then open `http://localhost:8787`.
 
-## Video plan — 2:50 maximum
+## Video plan — 2:58 master
 
 Record at 1080p. Use spoken English or the narration below as English subtitles. Do not add copyrighted music.
 
-### 0:00–0:15 — Problem
+### 0:00–0:24 — Problem
 
 **Visual:** Landing page and the three-step value pills.
 
 **Narration:** “A textbook can contain the right explanation and still leave a learner asking: where should I look, why does this matter, and did I actually understand it?”
 
-### 0:15–0:32 — Solution
+### 0:24–0:48 — Real product entry and upload
 
-**Visual:** Click the secondary **30秒デモ** action on the landing page.
+**Visual:** Show the current landing page with **授業開始** as the primary action and **30秒デモ** as the secondary action, then upload the original Python Decisions page in the running app.
 
 **Narration:** “Textbook Teacher turns one page photo into a grounded mini-lesson. It finds the passage, explains it with a teacher, and checks understanding.”
 
-### 0:32–1:12 — Pointing and teaching
+### 0:48–1:54 — Pointing and teaching
 
 **Visual:** Let two highlights advance. Show the source crop, teacher guide line, and the Important / Test / Related tabs.
 
 **Narration:** “Hikari-sensei points to the exact source text. Each point includes a child-friendly explanation, the likely test angle, related knowledge, and a common mistake—not just a generic summary.”
 
-### 1:12–1:32 — Active recall and final check
+### 1:54–2:07 — Generated check and feedback
 
 **Visual:** Reveal one 30-second check, then answer the final quiz correctly.
 
 **Narration:** “Every explanation asks the learner to recall the idea, and the lesson closes with a page-grounded three-choice check.”
 
-### 1:32–2:10 — Live textbook scan
+### 2:07–2:21 — Human contribution boundary
 
-**Visual:** Show the QR code, phone capture, processing state, and a successful real result. Record a successful take in advance.
+**Visual:** Show the exact guide-line endpoint and source-text box over the Python page, labeled as the human-supplied visual ground truth.
 
-**Narration:** “A phone and computer pair locally over a WebSocket room. The learner can photograph a real textbook page, while the teaching experience stays on the larger screen.”
+**Narration:** “The one part we placed by hand was the visual ground truth: the exact positions for guide lines and boxes around source text. That gave us a standard to judge against.”
 
-### 2:10–2:38 — GPT-5.6 and Codex
+### 2:21–2:35 — Codex and GPT-5.6 build scope
 
-**Visual:** Brief architecture graphic from the README, then the live result.
+**Visual:** Show the Decide → Implement → Run → See → Fix loop and the features produced through it.
 
-**Narration:** “GPT-5.6 Sol runs through Codex CLI with image input and a strict JSON Schema. Zod validates the result again, optional OpenCV improves visual grounding, and unverified coordinates are omitted. Codex runs read-only and ephemerally.”
+**Narration:** “Everything else came through Codex and GPT-5.6 Sol: strategy, React UI, phone pairing, structured analysis, teacher animation, quiz logic, artwork, and this video pipeline.”
 
-### 2:38–2:50 — Codex collaboration and close
+### 2:35–2:46 — Real-browser verification
 
-**Visual:** README collaboration section, then return to the completed lesson.
+**Visual:** Show the concrete problems found and fixed through browser screenshots: wrong route, oversized box, crossing line, and inaccurate crop.
 
-**Narration:** “Codex also built and debugged the product with us—from phone pairing to real-browser coordinate QA. Textbook Teacher helps learners move from reading a page to answering for themselves.”
+**Narration:** “Codex did more than write code. It ran the real app, inspected browser screenshots, and fixed wrong routes, oversized boxes, crossing guide lines, and inaccurate zoom crops.”
+
+### 2:46–2:58 — GPT-5.6 runtime, existing access, and close
+
+**Visual:** Show the Page Image → Codex → GPT-5.6 Sol → Lesson JSON pipeline, then the final logo card.
+
+**Narration:** “GPT-5.6 Sol turns each page into a grounded lesson. Students with ChatGPT and Codex can use their existing subscription—no separate API key or new usage bill. A teacher for every textbook.”
 
 ## Recording checklist
 
-- [ ] Use a clean browser profile with no personal tabs or notifications visible.
-- [ ] Record a successful live-analysis take before editing.
-- [ ] Keep the final cut under 3:00.
-- [ ] Include clear audio and English narration or burned-in English subtitles.
-- [ ] Avoid third-party music, logos, and unlicensed textbook content.
-- [ ] Upload publicly to YouTube.
-- [ ] Verify the YouTube URL in a logged-out/private browser window.
-- [ ] Paste the URL into Devpost and at the top of this file.
+- [x] Use a clean browser profile with no personal tabs or notifications visible.
+- [x] Record the running product and deterministic judge demo before editing.
+- [x] Keep the final cut under 3:00 (2:58 master).
+- [x] Include clear American-English narration with synchronized English and Japanese subtitles.
+- [x] Use original/generated visual material and the original Python Decisions demo page.
+- [x] Upload publicly to YouTube.
+- [x] Verify the public YouTube watch URL.
+- [x] Paste the URL into Devpost and at the top of this file.
 
 ## Final submission checklist
 
@@ -130,7 +138,7 @@ Record at 1080p. Use spoken English or the narration below as English subtitles.
 - [x] Compatible Codex CLI is pinned by the repository
 - [x] Deterministic no-network demo is available
 - [x] License file is included
-- [ ] Confirm the GitHub repository is public, or share a private repository with the required judge accounts
-- [ ] Commit and push the final verified working tree
-- [ ] Record and publish the public YouTube demo
-- [ ] Submit all Devpost fields before the deadline
+- [x] Confirm the GitHub repository is public
+- [x] Commit and push the final verified working tree
+- [x] Record and publish the public YouTube demo
+- [x] Submit all required Devpost fields before the deadline (submission `1093654`)

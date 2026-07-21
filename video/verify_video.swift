@@ -22,7 +22,7 @@ let generator = AVAssetImageGenerator(asset: asset)
 generator.appliesPreferredTrackTransform = true
 generator.requestedTimeToleranceBefore = .zero
 generator.requestedTimeToleranceAfter = .zero
-for second in [1.0, 38.0, 77.0, 118.0, 143.0, 166.0] {
+for second in [1.0, 28.0, 38.0, 77.0, 118.0, 133.0, 143.0, 160.0, 171.0, 176.0] {
     let image = try generator.copyCGImage(at: CMTime(seconds: second, preferredTimescale: 600), actualTime: nil)
     let target = output.appendingPathComponent(String(format: "qa-%03d.png", Int(second)))
     guard let destination = CGImageDestinationCreateWithURL(target as CFURL, UTType.png.identifier as CFString, 1, nil) else { fatalError("image destination") }

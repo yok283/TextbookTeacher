@@ -39,17 +39,17 @@ This is the product itself in motion: no simulated chat, and no detached summary
 Then an automatically generated quiz checks understanding immediately. Choose an answer, see the evidence, and correct a misconception while it is still fresh.
 
 11
-00:02:07,000 --> 00:02:20,000
-The same loop works across science, languages, mathematics, and more: find where to look, understand why it matters, and prove it stuck.
+00:02:07,000 --> 00:02:21,000
+The one part we placed by hand was the visual ground truth: the exact positions for guide lines and boxes around source text. That gave us a standard to judge against.
 
 12
-00:02:20,000 --> 00:02:32,000
-And access is deliberately simple. Students who already have ChatGPT access to Codex can begin with the subscription they already use.
+00:02:21,000 --> 00:02:35,000
+Everything else came through Codex and GPT-5.6 Sol: strategy, React UI, phone pairing, structured analysis, teacher animation, quiz logic, artwork, and this video pipeline.
 
 13
-00:02:32,000 --> 00:02:41,000
-No separate API key. No new usage bill. Just a page, a question, and a teacher ready to help.
+00:02:35,000 --> 00:02:46,000
+Codex did more than write code. It ran the real app, inspected browser screenshots, and fixed wrong routes, oversized boxes, crossing guide lines, and inaccurate zoom crops.
 
 14
-00:02:41,000 --> 00:02:48,000
-Textbook Teacher. A teacher for every textbook—and a better next step for every learner.
+00:02:46,000 --> 00:02:58,000
+GPT-5.6 Sol turns each page into a grounded lesson. Students with ChatGPT and Codex can use their existing subscription—no separate API key or new usage bill. A teacher for every textbook.
