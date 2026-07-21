@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:12,000
+Studying alone can feel like this. The answer is somewhere on the page, but knowing where to look—and what it means—is the hard part.
+
+2
+00:00:12,000 --> 00:00:24,000
+A textbook can contain everything a learner needs, and still stay silent at the exact moment they need a teacher.
+
+3
+00:00:24,000 --> 00:00:36,000
+This is the real Textbook Teacher app. Its launch screen makes the learning loop clear: find the source, understand the idea, and check mastery.
+
+4
+00:00:36,000 --> 00:00:48,000
+Upload a real page from the app. Here, a Python Decisions textbook appears immediately while the teacher enters an active analysis state.
+
+5
+00:00:48,000 --> 00:01:01,000
+Now watch the built-in judge demo run inside the product. The photographed page remains the center of the teaching experience.
+
+6
+00:01:01,000 --> 00:01:15,000
+Instead of dropping the learner into another chat window, Textbook Teacher highlights the exact conditional and teaches directly on the source.
+
+7
+00:01:15,000 --> 00:01:28,000
+The teacher points to the first if condition, then the next elif branch. A guide line keeps every explanation tied to visible evidence.
+
+8
+00:01:28,000 --> 00:01:41,000
+The running app advances through each teaching point automatically, while the page, highlight, teacher, and explanation stay synchronized.
+
+9
+00:01:41,000 --> 00:01:54,000
+This is the product itself in motion: no simulated chat, and no detached summary—just the learner, the page, and focused guidance.
+
+10
+00:01:54,000 --> 00:02:07,000
+Then an automatically generated quiz checks understanding immediately. Choose an answer, see the evidence, and correct a misconception while it is still fresh.
+
+11
+00:02:07,000 --> 00:02:20,000
+The same loop works across science, languages, mathematics, and more: find where to look, understand why it matters, and prove it stuck.
+
+12
+00:02:20,000 --> 00:02:32,000
+And access is deliberately simple. Students who already have ChatGPT access to Codex can begin with the subscription they already use.
+
+13
+00:02:32,000 --> 00:02:41,000
+No separate API key. No new usage bill. Just a page, a question, and a teacher ready to help.
+
+14
+00:02:41,000 --> 00:02:48,000
+Textbook Teacher. A teacher for every textbook—and a better next step for every learner.

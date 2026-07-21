@@ -49,9 +49,9 @@ npm run dev
 ```
 
 1. Open `https://localhost:5173` and accept the local certificate warning.
-2. Choose **Launch Judge Demo**, then **Run 30s demo**, for the deterministic, no-network experience.
+2. Choose **30秒デモ** on the landing page for the deterministic, no-network experience.
 3. Use the tabs and 30-second recall card, or wait for the demo to open the quiz automatically.
-4. For live analysis, choose **Upload page**, or choose **Pair phone** and scan the QR code from a phone on the same Wi-Fi.
+4. For live analysis, choose the primary **授業開始** action. Then select **Upload page**, or select **Pair phone** inside the teaching desk and scan the QR code from a phone on the same Wi-Fi.
 
 Production-like mode:
 
@@ -74,7 +74,7 @@ Record at 1080p. Use spoken English or the narration below as English subtitles.
 
 ### 0:15–0:32 — Solution
 
-**Visual:** Click **Launch Judge Demo**, then **Run 30s demo**.
+**Visual:** Click the secondary **30秒デモ** action on the landing page.
 
 **Narration:** “Textbook Teacher turns one page photo into a grounded mini-lesson. It finds the passage, explains it with a teacher, and checks understanding.”
 

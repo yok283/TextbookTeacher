@@ -6,3 +6,13 @@ dist
 *.log
 __pycache__/
 *.pyc
+.DS_Store
+
+# Reproducible video build intermediates
+video/audio/
+video/silent-*.mp4
+video/encode_bgra
+video/mux_audio
+video/verify_video
+video/qa-*/
+video/frame-*.jpg

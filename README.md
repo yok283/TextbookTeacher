@@ -26,9 +26,9 @@ npx codex login
 npm run dev
 ```
 
-Open `https://localhost:5173`, accept the local development certificate warning, and choose **Launch Judge Demo** or **Run 30s demo**. The demo automatically reaches the quiz in about 30 seconds.
+Open `https://localhost:5173`, accept the local development certificate warning, and choose **30秒デモ** on the landing page. The deterministic demo starts immediately and automatically reaches the quiz in about 30 seconds.
 
-For a live scan, choose **Connect Phone** or **Pair phone**, open the QR code on a phone connected to the same Wi-Fi, photograph a textbook page, and start analysis. You can also choose **Upload page** on the computer.
+For a real textbook, choose the primary **授業開始** action. On the teaching desk, select **Upload page**, or select **Pair phone** and open its QR code on a phone connected to the same Wi-Fi before photographing the page. Phone pairing remains available inside the lesson rather than competing with the primary action on the landing page.
 
 See [HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md) for the ready-to-use Devpost description, test instructions, and a time-coded English video script.
 
@@ -160,11 +160,12 @@ curl http://localhost:8787/api/health
 
 The health response reports the selected model, Codex executable, auth mode, and whether live analysis is ready. A deterministic demo remains available when live auth or connectivity is unavailable.
 
-## Demo controls
+## Lesson entry and controls
 
-- **Run 30s demo** — starts the deterministic English judge demo and automatically opens the final quiz.
+- **授業開始** — the primary landing-page action; opens the teaching desk for a real textbook.
+- **30秒デモ** — the secondary landing-page preview; starts the deterministic judge demo and automatically opens the final quiz.
 - **Upload page** — analyzes a real page from the computer.
-- **Pair phone** — shows a LAN-safe HTTPS QR code.
+- **Pair phone** — available inside the teaching desk and shows a LAN-safe HTTPS QR code.
 - Arrow keys — move between teaching points.
 - Space — pause or resume narration.
 - **Start knowledge check** — opens the final page-grounded quiz.
@@ -183,7 +184,7 @@ npx codex login
 npm run dev
 ```
 
-PCで `https://localhost:5173` を開き、まず「Launch Judge Demo」または「Run 30s demo」を押してください。実教材を試す場合は「Pair phone」のQRコード、または「Upload page」を使います。
+PCで `https://localhost:5173` を開きます。審査用の短い体験はトップ画面の「30秒デモ」、実教材で始める場合はメインの「授業開始」を選んでください。授業画面では「ページを選択」、または「スマホ接続」のQRコードを使えます。
 
 ## License
 

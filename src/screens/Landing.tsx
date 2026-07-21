@@ -28,11 +28,21 @@ export default function Landing() {
         <div className="signal-list" aria-label="Experience highlights">
           {lessonSignals.map((signal) => <span key={signal}>{signal}</span>)}
         </div>
-        <div className="role-cards">
-          <a className="role-card role-card-pc" href={`/pc?room=${encodeURIComponent(roomId)}&demo=1`}><span className="role-icon">01</span><strong>30秒デモ</strong><small>サンプル授業をすぐに開始</small><b>Start</b></a>
-          <a className="role-card role-card-mobile" href={`/mobile?room=${roomId}`}><span className="role-icon">02</span><strong>Connect Phone</strong><small>Scan a real textbook into the room</small><b>Pair</b></a>
+        <div className="landing-actions" aria-label="授業の開始方法">
+          <a className="landing-action landing-action-primary" href={`/pc?room=${encodeURIComponent(roomId)}`}>
+            <span className="landing-action-label">START LEARNING</span>
+            <strong>授業開始</strong>
+            <small>教科書を選んで、AI先生との授業を始める</small>
+            <b>授業を始める <span aria-hidden="true">→</span></b>
+          </a>
+          <a className="landing-action landing-action-demo" href={`/pc?room=${encodeURIComponent(roomId)}&demo=1`}>
+            <span className="landing-action-label">QUICK PREVIEW</span>
+            <strong>30秒デモ</strong>
+            <small>サンプル教材で体験をのぞいてみる</small>
+            <b>デモを見る <span aria-hidden="true">→</span></b>
+          </a>
         </div>
-        <div className="landing-note"><span /> Demo mode works without an API key. Live analysis uses ChatGPT auth.</div>
+        <div className="landing-note"><span /> 30秒デモはセットアップなしですぐに試せます。</div>
       </section>
       <section className="landing-preview" aria-label="Textbook Teacher lesson preview">
         <div className="preview-top"><span><i /> LIVE LESSON</span><strong>PYTHON · CONDITIONALS</strong></div>

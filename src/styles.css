@@ -303,44 +303,102 @@ body {
   background:#8ee0c1;
 }
 
-.role-cards {
+.landing-actions {
+  display:flex;
+  align-items:stretch;
   gap:12px;
+  max-width:620px;
   margin-top:34px;
 }
 
-.role-card {
-  width:min(270px,50%);
-  min-height:132px;
-  border-radius:8px;
-  box-shadow:0 22px 60px #020b1830;
+.landing-action {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:146px;
+  padding:21px 22px;
+  border:1px solid transparent;
+  border-radius:10px;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
 }
 
-.role-card-pc {
-  background:#fff;
+.landing-action:hover {
+  transform:translateY(-3px);
+}
+
+.landing-action-primary {
+  flex:1.55;
   color:#10243f;
+  background:#fff;
+  box-shadow:0 24px 60px #020b1842;
 }
 
-.role-card-mobile {
-  color:#fff;
-  background:#16385fcc;
+.landing-action-primary:hover {
+  box-shadow:0 30px 70px #020b1855;
+}
+
+.landing-action-demo {
+  flex:1;
+  min-height:132px;
+  align-self:center;
+  color:#e5edf5;
+  background:#16385f8f;
   border-color:#ffffff24;
   backdrop-filter:blur(16px);
+  box-shadow:0 16px 40px #020b1826;
 }
 
-.role-icon {
-  width:32px;
-  margin-bottom:18px;
+.landing-action-demo:hover {
+  background:#16385fc2;
+}
+
+.landing-action-label {
+  margin-bottom:13px;
   color:#2e8b6f;
-  font-size:12px;
+  font-size:9px;
   font-weight:900;
+  letter-spacing:.16em;
 }
 
-.role-card b {
-  right:22px;
-  bottom:20px;
+.landing-action-demo .landing-action-label {
+  color:#8ee0c1;
+}
+
+.landing-action strong {
+  font-size:20px;
+}
+
+.landing-action-primary strong {
+  font-size:25px;
+}
+
+.landing-action small {
+  margin-top:5px;
+  opacity:.7;
+  font-size:10px;
+}
+
+.landing-action b {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:auto;
+  padding-top:17px;
   color:#ef6b5b;
-  font-size:12px;
-  text-transform:uppercase;
+  font-size:11px;
+}
+
+.landing-action b span {
+  transition:transform .2s ease;
+}
+
+.landing-action:hover b span {
+  transform:translateX(3px);
+}
+
+.landing-action-demo b {
+  color:#fff;
+  opacity:.85;
 }
 
 .landing-note {
@@ -525,12 +583,13 @@ body {
     min-height:auto;
   }
 
-  .role-cards {
+  .landing-actions {
     flex-direction:column;
   }
 
-  .role-card {
+  .landing-action-demo {
     width:100%;
+    min-height:112px;
   }
 
 }
@@ -568,17 +627,13 @@ body {
     gap:6px;
   }
 
-  .role-cards {
+  .landing-actions {
     margin-top:24px;
   }
 
-  .role-card {
+  .landing-action {
     min-height:112px;
     padding:18px;
-  }
-
-  .role-icon {
-    margin-bottom:12px;
   }
 }
 
